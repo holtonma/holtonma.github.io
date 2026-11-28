@@ -1,0 +1,86 @@
+/* Reading type: the site's own sans (San Francisco on Apple devices), tuned
+   for a calmer, cleaner page. Title and subtitle follow Substack's sizing:
+   a charcoal title rather than black, a lighter gray subtitle.
+   Phone sizes live in mobile.css; the desktop-only rules below are wrapped
+   in a min-width query so they don't override them (files load A-Z). */
+
+/* Crisper, slightly lighter rendering of San Francisco on macOS. */
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Body text: a touch smaller, more open, a softer dark gray. */
+:root {
+    --content: rgb(44, 45, 45);
+}
+
+.post-content {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Title: charcoal, letters pulled slightly tighter. */
+.post-title {
+    color: rgb(54, 55, 55);
+    letter-spacing: -0.015em;
+}
+
+.dark .post-title {
+    color: var(--primary);
+}
+
+/* Subtitle: lighter gray than the meta line. */
+.post-header .post-description {
+    color: rgb(117, 117, 117);
+    line-height: 1.4;
+}
+
+.dark .post-header .post-description {
+    color: var(--secondary);
+}
+
+/* Section headings: charcoal like the title, tighter letters, more room
+   above than below so each heading groups with the text it introduces. */
+.post-content h2,
+.post-content h3 {
+    color: rgb(54, 55, 55);
+    letter-spacing: -0.01em;
+}
+
+.dark .post-content h2,
+.dark .post-content h3 {
+    color: var(--primary);
+}
+
+/* Inline code: the theme's 4px margin plus 6px padding left wide gaps
+   around words like `zsh`. Snugger, and a touch smaller than the text. */
+.post-content :not(pre) > code {
+    margin: 0 1px;
+    padding: 2px 5px;
+    font-size: 0.86em;
+    border-radius: 4px;
+}
+
+@media screen and (min-width: 601px) {
+    .post-title {
+        font-size: 34px;
+        line-height: 1.2;
+    }
+
+    .post-header .post-description {
+        font-size: 20px;
+    }
+
+    .post-content h2 {
+        font-size: 26px;
+        line-height: 1.25;
+        margin: 44px auto 14px;
+    }
+
+    .post-content h3 {
+        font-size: 21px;
+        line-height: 1.3;
+        margin: 32px 0 10px;
+    }
+}

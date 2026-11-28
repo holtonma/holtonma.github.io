@@ -1,10 +1,10 @@
-/* Reading column width on desktop. PaperMod's default is 720px.
+/* Reading column width on desktop: 800px, near Substack's 728px measure. PaperMod's default is 720px.
    .main uses max-width, so narrower screens (mobile) are unaffected.
 
-   Side notes (sidenotes.css) float in the right margin at >=1420px viewports,
+   Side notes (sidenotes.css) float in the right margin at >=1340px viewports,
    sized 180-260px to fit; below that they open inline when tapped. */
 :root {
-    --main-width: 900px;
+    --main-width: 800px;
     --sidenote-width: 260px;   /* max width of a margin side note */
     --sidenote-gutter: 32px;
 }
