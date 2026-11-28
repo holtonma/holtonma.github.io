@@ -1,0 +1,32 @@
+{{- /* Site override of PaperMod's image hook: the same <img>, plus the image's
+       real width and height when Hugo can read it (static/images is mounted
+       as assets/images in hugo.toml). The browser then reserves each image's
+       space before it loads, so the page doesn't shift as you scroll: better
+       for readers, for jumps from the contents rail, and for Google's CLS. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $w := 0 }}{{ $h := 0 -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get (strings.TrimPrefix "/" $path)) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/gif" "image/webp") .MediaType.Type -}}
+      {{- $w = .Width }}{{ $h = .Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+{{- if and $w $h }}{{ $attributes = merge $attributes (dict "width" (string $w) "height" (string $h)) }}{{ end -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}

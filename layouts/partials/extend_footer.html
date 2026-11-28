@@ -53,10 +53,14 @@
 })();
 </script>
 
-{{- /* Table of contents rail: on wide screens (post-header.css), the post's TOC
-       becomes a column of dashes on the left, one per heading, that opens into
-       the section list on hover or focus, and marks the section being read.
-       Built from PaperMod's own TOC links; without JS the inline TOC stays. */ -}}
+{{- /* Table of contents rail (wide screens; styles in post-header.css).
+       Rest: a dim column of dashes, one per heading, with robot goggles
+       beside the section being read. Hover: a soft gray pill. Click: a
+       Contents panel opens beside it; the orange book follows the cursor,
+       and the goggles glance toward the hovered title. Choosing a section
+       scrolls to it and briefly highlights its heading. Escape or a click
+       outside closes the panel. Built from PaperMod's own TOC links;
+       without JS the inline TOC stays. */ -}}
 <script>
 (function () {
   var inner = document.querySelector(".post-single .toc .inner");
@@ -64,8 +68,7 @@
   var links = Array.prototype.slice.call(inner.querySelectorAll('a[href^="#"]'));
   if (links.length < 3) return;
 
-  // A little open orange book (hover) and robot goggles (you are here),
-  // drawn to match the post illustrations: black outline, cream, orange, gray.
+  // Drawn to match the post illustrations: black outline, cream, orange, gray.
   var BOOK = '<svg class="book" viewBox="0 0 18 14" aria-hidden="true">' +
     '<path d="M1 3.2 9 4.6 17 3.2V12.6L9 14 1 12.6Z" fill="#f08a24" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/>' +
     '<path d="M2.6 2 9 3.5V12.3L2.6 11Z" fill="#fdf6e3" stroke="#111" stroke-width="1" stroke-linejoin="round"/>' +
@@ -85,67 +88,142 @@
   var nav = document.createElement("nav");
   nav.className = "toc-rail";
   nav.setAttribute("aria-label", "Table of contents");
-  var list = document.createElement("ol");
-  var items = [];
 
+  // The dash column is a button that opens the panel.
+  var trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "rail-trigger";
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-controls", "toc-rail-panel");
+  trigger.setAttribute("aria-label", "Contents");
+  var dashes = document.createElement("span");
+  dashes.className = "rail-dashes";
+  trigger.appendChild(dashes);
+
+  var panel = document.createElement("div");
+  panel.className = "rail-panel";
+  panel.id = "toc-rail-panel";
+  panel.hidden = true;
+  panel.innerHTML = '<span class="rail-title">Contents</span><ol></ol>';
+  var list = panel.querySelector("ol");
+
+  var items = [];
   links.forEach(function (a) {
     var depth = 0;
     for (var el = a.parentElement; el && el !== inner; el = el.parentElement) {
       if (el.tagName === "UL") depth++;
     }
+    var level = "depth-" + Math.min(Math.max(depth - 1, 0), 2);
+    var dash = document.createElement("span");
+    dash.className = "dash " + level;
+    dashes.appendChild(dash);
+
     var li = document.createElement("li");
-    li.className = "depth-" + Math.min(Math.max(depth - 1, 0), 2);
+    li.className = level;
     var link = document.createElement("a");
     link.href = a.getAttribute("href");
-    link.title = a.textContent.trim();
-    link.innerHTML = '<span class="dash" aria-hidden="true"></span><span class="label"></span>' + BOOK;
+    link.innerHTML = '<span class="label"></span>' + BOOK;
     link.querySelector(".label").textContent = a.textContent.trim();
     li.appendChild(link);
     list.appendChild(li);
     var target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-    if (target) items.push({ link: link, target: target });
+    if (target) items.push({ dash: dash, link: link, target: target });
   });
 
-  var title = document.createElement("span");
-  title.className = "rail-title";
-  title.textContent = "Contents";
-  nav.appendChild(title);
-  nav.appendChild(list);
-  nav.insertAdjacentHTML("beforeend", BOT);
-  var bot = nav.querySelector(".rail-bot");
+  nav.appendChild(trigger);
+  nav.appendChild(panel);
+  trigger.insertAdjacentHTML("beforeend", BOT);
+  var bot = trigger.querySelector(".rail-bot");
   document.body.appendChild(nav);
   document.documentElement.classList.add("has-toc-rail");
 
-  // Mark the last heading that has scrolled past the top third of the window.
-  var ticking = false;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    nav.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) bot.classList.remove("look-up", "look-down");
+  }
+  trigger.addEventListener("click", function () { setOpen(panel.hidden); });
+  document.addEventListener("click", function (e) { if (!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
+  });
+
+  // Choosing a section: scroll there, close, and briefly light up its heading.
+  list.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    var it = items.filter(function (x) { return x.link === a; })[0];
+    if (!it) return;
+    e.preventDefault();
+    setOpen(false);
+    history.replaceState(null, "", a.hash);
+    var h = it.target;
+    function flash() {
+      h.classList.remove("toc-flash");
+      void h.offsetWidth;  // restart the animation if chosen twice
+      h.classList.add("toc-flash");
+    }
+    // Images above the heading load as the page scrolls past them and push it
+    // down, so after each scroll check where the heading landed and go again
+    // if it moved (up to 3 tries). Then light it up, once it's on screen.
+    var tries = 0;
+    function go() {
+      tries++;
+      h.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      waitForStop(function () {
+        var want = parseFloat(getComputedStyle(h).scrollMarginTop) || 0;
+        if (Math.abs(h.getBoundingClientRect().top - want) > 8 && tries < 3) go();
+        else flash();
+      });
+    }
+    go();
+  });
+
+  // Call back once scrolling has stopped: no scroll event for 120ms.
+  function waitForStop(cb) {
+    var timer;
+    function onScroll() { clearTimeout(timer); timer = setTimeout(stop, 120); }
+    function stop() { window.removeEventListener("scroll", onScroll); cb(); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    timer = setTimeout(stop, 200);  // nothing to scroll: stop soon
+  }
+
+  // Mark the section being read: the last heading past the top third of the window.
+  var active = null, ticking = false;
   function update() {
     ticking = false;
     var line = window.innerHeight / 3, current = null;
     items.forEach(function (it) {
       if (it.target.getBoundingClientRect().top <= line) current = it;
     });
-    items.forEach(function (it) { it.link.classList.toggle("active", it === current); });
-    // Park the goggles beside the section being read (the first one before any).
-    // The rail is the links' offsetParent, so offsetTop is already rail-relative.
-    activeLink = (current || items[0]).link;
-    bot.style.top = (activeLink.offsetTop + activeLink.offsetHeight / 2 - bot.getBoundingClientRect().height / 2) + "px";
+    active = current || items[0];
+    items.forEach(function (it) {
+      var on = it === current;
+      it.dash.classList.toggle("active", on);
+      it.link.classList.toggle("active", on);
+    });
+    // Park the goggles beside the active dash (the dashes' offsetParent is the trigger).
+    bot.style.top = (active.dash.offsetTop + active.dash.offsetHeight / 2 - bot.getBoundingClientRect().height / 2) + "px";
   }
-
-  // While a title is hovered or focused, the pupils glance up or down toward it.
-  var activeLink = null;
-  function glance(e) {
-    var a = e.target.closest && e.target.closest("a");
-    bot.classList.remove("look-up", "look-down");
-    if (!a || !activeLink || a === activeLink) return;
-    bot.classList.add(a.offsetTop < activeLink.offsetTop ? "look-up" : "look-down");
-  }
-  list.addEventListener("mouseover", glance);
-  list.addEventListener("focusin", glance);
-  nav.addEventListener("mouseleave", function () { bot.classList.remove("look-up", "look-down"); });
-  list.addEventListener("focusout", function () { bot.classList.remove("look-up", "look-down"); });
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }
   }, { passive: true });
   update();
+
+  // While a title in the panel is hovered or focused, the pupils glance toward it.
+  function glance(e) {
+    var a = e.target.closest && e.target.closest("a");
+    bot.classList.remove("look-up", "look-down");
+    var i = items.map(function (x) { return x.link; }).indexOf(a);
+    var j = items.indexOf(active);
+    if (i < 0 || i === j) return;
+    bot.classList.add(i < j ? "look-up" : "look-down");
+  }
+  list.addEventListener("mouseover", glance);
+  list.addEventListener("focusin", glance);
+  panel.addEventListener("mouseleave", function () { bot.classList.remove("look-up", "look-down"); });
 })();
 </script>

@@ -16,3 +16,9 @@
     margin-left: auto;
     margin-right: auto;
 }
+
+/* Images carry width/height attributes (render-image.html) so the browser
+   reserves their space; height:auto keeps them scaling with the column. */
+.post-content img[width][height] {
+    height: auto;
+}
