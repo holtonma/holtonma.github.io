@@ -60,11 +60,34 @@
        and the goggles glance toward the hovered title. Choosing a section
        scrolls to it and briefly highlights its heading. Escape or a click
        outside closes the panel. Built from PaperMod's own TOC links;
-       without JS the inline TOC stays. */ -}}
+       without JS the inline TOC stays. Each TOC click, rail or inline,
+       sends a GA4 toc_jump event (section_id, section_title, toc_source). */ -}}
 <script>
 (function () {
   var inner = document.querySelector(".post-single .toc .inner");
   if (!inner) return;
+
+  // GA4: one toc_jump event per TOC click, so we can see which sections readers jump to.
+  // A plain dataLayer push, so it never delays the scroll; failures are ignored.
+  function trackJump(hash, title, source) {
+    if (typeof gtag !== "function") return;
+    try {
+      var id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (err) {}
+      var params = {
+        section_id: id,
+        section_title: title.trim().slice(0, 100),
+        toc_source: source
+      };
+      if (/[?&]debug_mode=1(&|$)/.test(location.search)) params.debug_mode = true;
+      gtag("event", "toc_jump", params);
+    } catch (err) {}
+  }
+  inner.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.hash) trackJump(a.hash, a.textContent, "inline");
+  });
+
   var links = Array.prototype.slice.call(inner.querySelectorAll('a[href^="#"]'));
   if (links.length < 3) return;
 
@@ -180,6 +203,7 @@
       });
     }
     go();
+    trackJump(a.hash, it.link.textContent, "rail");
   });
 
   // Call back once scrolling has stopped: no scroll event for 120ms.
