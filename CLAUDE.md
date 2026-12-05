@@ -26,12 +26,16 @@
 
 ## Post-Launch Tasks
 
+Site tasks are tracked as GitHub issues: https://github.com/holtonma/holtonma.github.io/issues.
+Open one there rather than adding a checklist item here.
+
 ### Analytics & SEO
 - [x] Set up Google Analytics
   - [x] Create Google Analytics property for holtonma.github.io
   - [x] Get Measurement ID (G-3VHWR9KEC4)
   - [x] Configure GA4 tracking in hugo.toml
-  - [ ] Optional: Set up Google Search Console and replace `YOUR_SEARCH_CONSOLE_TAG`
+- [x] GA4 `toc_jump` event for table-of-contents clicks, with event-scoped dimensions `section_id`, `section_title`, `toc_source` (#1)
+- Search Console sitemap and indexing: #3
 
 ### Content & Features
 - [ ] Complete reranker blog post with real suggest.watch examples (target: Aug 19, 2025)
@@ -45,9 +49,7 @@
   - [ ] Data platform architecture patterns
   - [ ] Agent-driven system design
   - [ ] Career transition insights
-- [ ] Add RSS feed promotion
-- [ ] Consider adding newsletter signup
-- [ ] Add commenting system (if desired)
+- RSS promotion, newsletter signup, comments: #6
 
 ### Home Lab Infrastructure Tasks
 - [ ] Set up Nginx container on Proxmox for ASRock home lab
@@ -111,15 +113,12 @@
 - **Authentic voice**: "Here's what I built" is more compelling than "Here's what rerankers are"
 
 ### Technical Enhancements
-- [ ] Test Twitter Card display with Twitter Card Validator
-- [ ] Verify Open Graph tags for LinkedIn sharing
+- Twitter Card and Open Graph previews: #4
+- Structured data (JSON-LD) validation: #5
 - [ ] Consider adding search functionality enhancements
-- [ ] Add structured data markup for SEO
 
 ### Performance & Monitoring
-- [ ] Set up website monitoring/uptime checks
-- [ ] Analyze Core Web Vitals
-- [ ] Review and optimize image loading
+- Uptime monitoring, Core Web Vitals, image loading: #7
 
 ## Deployment Issues Resolved ✅
 
