@@ -53,7 +53,7 @@ Hopper itself is small: a CLI written in bash with `gh` and `jq`, and a Claude C
 
 The skill is what made it stick. I don't have to remember commands to use it. In any session I can say "what's next?", "show me the next five security items", or "park this, I'll answer later", and Claude does the bookkeeping. The skill has one rule that matters most: Claude changes the board only through `hopper` commands, so the queue means the same thing whether I'm typing or Claude is.
 
-<!-- TODO(Mark): roughly how many items and repos are on the board now (question 7), as one sentence. -->
+The more efficient your agents get at working through your issues, especially once you have good guardrails set up, the more the bottleneck moves. It's no longer the coding and the implementation. It's the ideas: the direction, and the planning and execution of product features.
 
 ## Then I wanted to hand issues to agents
 
