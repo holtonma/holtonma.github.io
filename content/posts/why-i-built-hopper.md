@@ -27,7 +27,7 @@ It happened to me often enough that I built something for it. This post is about
 
 A Claude Code session is a great place to think and a poor place to keep things. The context window is working memory, not a notebook. When I `/clear`, start a new session, or move to another repo, whatever we said in passing is gone unless someone wrote it down somewhere that lasts.
 
-<!-- TODO(Mark): one or two sentences on where ideas lived before Hopper (question 5), and why that didn't work. -->
+I used to keep them in a `docs/` folder inside the repo. You could also hop over to another tool, like Obsidian or Linear. I found I didn't like doing any of that. I'd rather keep the dialogue going with Claude, and let the mechanics take care of storing the ideas I'll come back to later.
 
 I wanted three things from a fix:
 
