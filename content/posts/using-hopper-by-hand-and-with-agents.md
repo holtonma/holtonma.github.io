@@ -159,7 +159,7 @@ Hopper answers that with the Status field and a few labels:
 - The label **`ready-for-claude`** means the issue has been looked over and is clear enough to build.
 - The labels **`needs-owner`**, `owner-task`, `store-release` and `wontfix` mean an agent should leave it alone.
 
-<!-- TODO(Mark): one or two sentences on who preps issues and sets ready-for-claude / needs-owner (your answer to question 8). -->
+Sometimes I prep issues in a Claude Code dialogue. Lately I've also been using Claude Duet to triage issues and get them ready for planning, or even to plan them, since Duet has access to the repository too.
 
 When I'm at my desk, parking is a one-liner:
 

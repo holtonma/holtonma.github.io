@@ -68,7 +68,7 @@ Hopper answers that with the board's Status field and a few labels:
 - **`ready-for-claude`** marks an issue as clear enough to build.
 - **`needs-owner`** and a few other labels mean an agent should leave it alone.
 
-<!-- TODO(Mark): who preps issues and sets ready-for-claude and needs-owner (question 8). -->
+Sometimes I prep issues in a Claude Code dialogue. Lately I've also been using Claude Duet to triage issues and get them ready for planning, or even to plan them, since Duet has access to the repository too.
 
 That turned the board into a contract. When I'm at my desk, I can see at a glance what's waiting on me. When I'm not, an agent can take the next ready issue, and park anything it isn't sure about instead of guessing.
 
