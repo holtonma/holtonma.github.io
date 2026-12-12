@@ -57,7 +57,7 @@ The more efficient your agents get at working through your issues, especially on
 
 ## Then I wanted to hand issues to agents
 
-Once ideas stopped getting lost, the next problem showed up. With [rex-pair](https://github.com/holtonma/rex-pair) reviewing Claude's plans and diffs, I could let a session work through issues on its own. But an agent that takes "the next issue" needs to know which issues it's allowed to take.
+Once ideas stopped getting lost, the next problem showed up. With [rex-pair](https://github.com/holtonma/rex-pair) reviewing Claude's plans and diffs (I wrote about how it started in [Exploring Rex (Part 1)](/posts/exploring-rex-part-1-addressable-panes/)), I could let a session work through issues on its own. But an agent that takes "the next issue" needs to know which issues it's allowed to take.
 
 Some issues are ready: the goal is clear, the code is findable, and nothing is waiting on me. Others aren't: there's an open question only I can answer, or a step that's mine, like an account setting or a store submission.
 
