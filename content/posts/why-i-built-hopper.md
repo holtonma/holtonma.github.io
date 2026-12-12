@@ -16,7 +16,7 @@ draft: true
 - Built from Mark's own words (Dec 12): ideas lost in Claude session memory; GitHub issues as a
   first-class place; the skill simplified the mechanics; then handing issues to agents and knowing
   which were ready and which needed him. Tone: plain, no horror story.
-- TODO(Mark) spots wait on questions 5 to 8.
+- Questions 5, 7 and 8 answered by Mark on Dec 12; question 6 dropped. Only the cover image is left.
 -->
 
 If you work in Claude Code for any length of time, you know this one. You're hacking away on something, and an idea comes up: a bug you noticed on the way, a feature that would make this easier, a cleanup for later. You mention it to Claude, or Claude suggests it, and you both agree it's a good idea. Then the session ends, and the idea goes with it. You never see it again.
