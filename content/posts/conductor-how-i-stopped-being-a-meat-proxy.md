@@ -32,7 +32,7 @@ It helps to name the parts, because each one has exactly one job:
 | Part | Its job | Never does |
 |---|---|---|
 | **Me** | Triage ideas into the hopper, set the order, answer parked questions, own the rules | Copy text between agents, or babysit a deploy |
-| **The hopper** | The queue of GitHub issues across my repos ([post 3](/posts/using-hopper-by-hand-and-with-agents/)) | Decide anything on its own |
+| **The hopper** | The queue of GitHub issues for each repo ([post 3](/posts/using-hopper-by-hand-and-with-agents/)) | Decide anything on its own |
 | **Lanes** | rex-pair sessions that take the next ready item, plan it, get the plan and the diff reviewed, and open a PR | Merge, push to main or deploy |
 | **The conductor** | One session per repo that assembles finished PRs into a train, has the train reviewed, and ships it | Edit code or resolve a conflict |
 | **The desk** | One session that pushes events to my phone and records my answers | Change code, trains or settings |

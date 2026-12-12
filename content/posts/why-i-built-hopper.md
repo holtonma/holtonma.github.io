@@ -33,7 +33,7 @@ I wanted three things from a fix:
 
 1. **Somewhere that outlasts any session**, so an idea survives `/clear`, a new session or a new machine.
 2. **Somewhere both I and Claude can read and write**, without copying text between them.
-3. **Somewhere that works across repos**, because my ideas don't stay in the repo I'm working in.
+3. **Somewhere tied to the repo I'm working in**, next to the code the idea is about.
 
 ## GitHub issues were already the right place
 
@@ -41,13 +41,13 @@ I didn't need a new place. GitHub issues were already a first-class home for thi
 
 So I started putting ideas there while I worked: whenever something came up in a session, it became an issue in the right repo. Nothing got lost.
 
-That left one problem. Issues spread across several repos are a pile, not a plan. I needed to see them in one place, in the order I wanted to do them.
+That left one problem. A list of issues isn't a plan. I needed them in the order I wanted to do them, and I needed Claude to pick up the right one without me hunting for it.
 
-## One board, in my order
+## The repo I'm in, in my order
 
-[Hopper](https://github.com/holtonma/hopper) puts issues from any of my repos on one GitHub Project and keeps a few fields on it: a priority (P0 to P3), a status, and a queue number for the short list I chose to do next. The board's own order breaks ties, so I can drag things around in the browser too.
+[Hopper](https://github.com/holtonma/hopper) works from the repo I'm in. Inside a checkout, `hopper list` and `hopper next` show that repo's issues, and say so. I can filter them by label or status, and the next one comes from the short list I chose first, then by priority.
 
-<!-- TODO(Mark): why one Project across all repos, instead of issues and labels in each repo (question 6). -->
+Behind that is one GitHub Project that holds my hopper items, with a few fields: a priority (P0 to P3), a status, and a queue number for the short list I chose to do next. The board's own order breaks ties, so I can drag things around in the browser too. Because it's one Project, `--all` shows every repo's items at once when I want the bigger picture, but day to day I'm looking at the repo I'm working in.
 
 Hopper itself is small: a CLI written in bash with `gh` and `jq`, and a Claude Code skill that drives the CLI in conversation. The first version went from an empty repo to a working queue in an afternoon on December 4, 2026.
 

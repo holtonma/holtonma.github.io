@@ -31,7 +31,7 @@ All three go through the same small CLI, so the queue means the same thing to ea
 
 ## What Hopper is, in one paragraph
 
-[Hopper](https://github.com/holtonma/hopper) is a queue of GitHub issues from any of my repos, kept on one GitHub Project. It has two parts: `hopper`, a small CLI written in bash with `gh` and `jq`, and `/hopper`, a Claude Code skill that drives the CLI in conversation. All the state lives on GitHub, so it carries over between sessions and machines, and I can see and drag items on the project board in the browser.
+[Hopper](https://github.com/holtonma/hopper) is a queue of GitHub issues kept on one GitHub Project. Inside a repo, it shows that repo's issues by default; `--all` shows every repo's. It has two parts: `hopper`, a small CLI written in bash with `gh` and `jq`, and `/hopper`, a Claude Code skill that drives the CLI in conversation. All the state lives on GitHub, so it carries over between sessions and machines, and I can see and drag items on the project board in the browser.
 
 ```
   issues from any repo ──▶  Hopper Project  ──▶  hopper next  ──▶  plan ▸ build ▸ PR
