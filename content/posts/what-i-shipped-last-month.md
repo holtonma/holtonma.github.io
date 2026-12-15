@@ -61,7 +61,7 @@ You can see the shift around Thanksgiving, when I started this. The agents aren'
 
 ## The loop that made it possible
 
-Every repo below runs the same loop. Here's the short version:
+Every repo below runs some version of the same loop. Here's the short version:
 
 ```mermaid
 flowchart TD
@@ -162,6 +162,11 @@ The same map on my phone, zoomed in to one line:
 ## Behind the scenes
 
 The lanes and trains run on my own machines, and CI runs on self-hosted runners in my home lab and on a MacBook Air.
+
+<p>
+<img src="/images/shipped-last-month-rex-sessions.png" alt="Rex's session menu, grouped by machine. Under This Mac are seven sessions, including OneDesk-golfmajors-hopper-rex-pair, which is selected, and blog-post. Under agents@pop-os.local, the Linux machine, are six more, including conductor-golfmajors, conductor-hopper, lane-hopper-2 and lane-golfmajors-1. Blue dots mark conductor-hopper and the two lanes." width="400" style="display:block;margin:0 auto">
+<em>One Rex menu, two machines: my own sessions on the Mac, and the conductors and lanes on the Linux box.</em>
+</p>
 
 ![A Rex window with three monitoring panes on a home lab server. Top left, lane-top lists each Hopper lane with its issue, threads and memory; hopper-lane1 is using 10.4 threads. Top right, glances shows CPU at 97.1% and a list of CPU overload warnings. Along the bottom, htop shows all 16 threads busy, above a process list full of Hopper test runs.](/images/shipped-last-month-htop.png)
 *The home lab box at work: `lane-top` (top left) shows what each Hopper lane is using, with glances beside it and htop below.*
