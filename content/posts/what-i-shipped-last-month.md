@@ -37,7 +37,7 @@ It fetches from X at build time, so a plain link is the safer default. -->
 
 | Repo | What it is | Merged PRs | Commits | Issues opened | Issues closed |
 |---|---|---:|---:|---:|---:|
-| [EyeOnMajors](https://eyeonmajors.com) | Fantasy golf for the four majors (web, iPhone, Android) | 269 | 1,162 | 261 | 179 |
+| [EyeOnMajors](https://eyeonmajors.com) | Free fantasy golf app for the four majors (web, iPhone, Android) | 269 | 1,162 | 261 | 179 |
 | [Hopper](https://github.com/holtonma/hopper) | A queue of GitHub issues that feeds my agents, plus release trains | 134 | 523 | 106 | 84 |
 | [rex-pair](https://github.com/holtonma/rex-pair) | A second agent reviews Claude Code's plan and diff | 26 | 76 | 27 | 18 |
 | Notify | A self-hosted email and push engine in Rust | 26 | 114 | 73 | 31 |
@@ -98,9 +98,11 @@ I wrote about how the review loop started in [Exploring Rex (Part 1)](/posts/exp
 
 ## rex-pair: a reviewer before Claude acts
 
-**What it is.** [rex-pair](https://github.com/holtonma/rex-pair) is open source. It opens a [Rex](https://www.superlogical.com/rex) session with two panes: Claude Code on the left and a read-only reviewer on the right. A hook won't let Claude leave plan mode until the reviewer says `SHIP` for that exact plan text, or after four rounds, or when I skip.
+**What it is.** [rex-pair](https://github.com/holtonma/rex-pair) is an open-source tool I put together to explore adversarial reviews in [Rex](https://www.superlogical.com/rex). I wanted a separate LLM, which could be Codex, Google's `agy` or another Claude Code session, to review two things with none of the first session's context: the plan, and then the diffs.
 
-**Why I'm building it.** I was the human clipboard between two models, copying plans out for a second opinion. The second opinion was worth it. The copying wasn't.
+It opens a Rex session with two panes: Claude Code on the left and a read-only reviewer on the right. A hook won't let Claude leave plan mode until the reviewer says `SHIP` for that exact plan text, or after four rounds, or when I skip.
+
+**Why I'm building it.** I started (as we all do) as the "human clipboard" between two models, copying plans out for a second opinion. The second opinion was worth it. The copying wasn't, so I automated it. A review by another LLM, with a clean context and specific goals, has caught a lot that I didn't, or never would have.
 
 **What shipped this month:**
 
@@ -112,7 +114,7 @@ I wrote about how the review loop started in [Exploring Rex (Part 1)](/posts/exp
 
 ## Hopper: the queue, and then the trains
 
-**What it is.** [Hopper](https://github.com/holtonma/hopper) is open source. It keeps my ideas as GitHub issues on one GitHub Project, in priority order, with a CLI and a Claude Code skill to drive it. "What's next?" in any session starts from the top of the queue.
+**What it is.** I created Hopper because I wanted a formal place to feed my sessions. (It's open source, and you can [check it out here](https://github.com/holtonma/hopper).) It keeps my ideas as GitHub issues on one GitHub Project, in priority order, with a CLI and a Claude Code skill to drive it. "What's next?" in any session starts from the top of the queue. I fold in things I want over time. Recently that includes a map to see what's being worked on across sessions, release trains that take finished work to production, a desk that pings my phone when something needs me, and a way to wake sessions back up after a usage limit.
 
 **Why I'm building it.** Ideas kept disappearing when a Claude Code session ended. Once they were issues, the next problem was telling agents which issues they could take, and which ones were waiting on me.
 
@@ -163,9 +165,11 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 
 <!-- TODO(Mark): review this section. The repo is private; it's described by kind only. Remove it if Notify isn't public yet. -->
 
-**What it is.** Notify is a self-hosted notification engine in Rust, for my company Nora Foundry. One binary sends email through Amazon SES and push through Firebase Cloud Messaging, and adds a durable queue, one API, and an answer to "why didn't this notification arrive?"
+**What it is.** Notify is a self-hosted notification engine in Rust, for my side efforts at [Nora Foundry](https://norafoundry.dev). One binary sends email through Amazon SES and push through Firebase Cloud Messaging, and adds a durable queue, one API, and an answer to "why didn't this notification arrive?"
 
 **Why I'm building it.** My apps need to reach people reliably, and I want to own that path rather than rent it. <!-- TODO(Mark): your own reason, if this isn't it. -->
+
+**How it's planned.** Notify is where I'm trying spec-driven development with [OpenSpec](https://github.com/Fission-AI/OpenSpec). A big piece of work starts as a change in the repo: a proposal, a design, specs and a task list, all there for the agents to plan and build from. I tried it on EyeOnMajors too, but haven't adopted it there. Claude compared it with my usual planning on one issue, and recommended skipping the tool but borrowing two habits: read the code before drafting, and write WHEN/THEN scenarios for behavior users can see. I may still move it over, depending on how it goes in Notify.
 
 **What shipped this month:** the repo started on December 5. By December 7 the local email engine (milestone 1) worked end to end: it accepts, queues, retries and recovers. Milestone 2, real sending through SES, is under way, with rate limits, quota holds and delivery events. Mutation tests run every night, and survivors get filed as issues.
 
@@ -184,16 +188,23 @@ The lanes and trains run on my own machines, and CI runs on self-hosted runners 
 
 ## What changed for me
 
-- **The bottleneck moved to ideas.** When agents can work through issues safely, the slow part is no longer the coding. It's deciding what to build, and writing it down well.
+- **The bottleneck moved to ideas.** When agents can work through issues safely (adversarial plan reviews, adversarial code reviews, guardrails, test coverage), the slow part is no longer the coding. It's deciding what to build, and writing it down well.
 - **Review is what makes speed safe.** A second model with a clean context catches what the first one talked itself into. A plan that has to pass review before any code is written is cheaper to fix.
 - **Rollback is what makes merging safe.** I can let trains merge because a failed check rolls the train back. There were six reverts this month across the two repos that run trains.
+- **The log became a feedback loop.** Hopper logs its actions as it goes. I can point agents at that log to see what went wrong or got stuck, and use it to improve Hopper itself.
 - **Spare time adds up.** The issues come from my spare time, and the loop turns them into shipped work while I do other things. <!-- TODO(Mark): add when and where you write issues, in your words. -->
+
+<p style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start">
+<img src="/images/shipped-last-month-hopper-log-1.jpg" alt="Claude on a phone, summarizing two days of Hopper's log under the heading What slows the lanes, with counts it calls approximate. Stopped trains: about 15 hours in total. The fix: fewer false failures and one simple restart step. Trains called off before leaving: 43 of 89, mostly after the train's review found something." style="flex:1 1 280px;min-width:0;max-width:380px;margin:0">
+<img src="/images/shipped-last-month-hopper-log-2.jpg" alt="The same summary, continued. The fix for called-off trains: catch problems in each item's own review. Lanes colliding: 43 items sent back for conflicts; don't give two lanes work on the same files. Questions: about 34 items parked; answer them while the item is being prepared. Failed tests: about 17 items sent back." style="flex:1 1 280px;min-width:0;max-width:380px;margin:0">
+<em style="flex-basis:100%">I asked Claude what Hopper's log showed for the last two days. It came back with what slows the lanes, roughly how much, and how to fix it.</em>
+</p>
 
 ## Tradeoffs
 
-- **It takes setup.** rex-pair needs Rex, which is macOS only for now. Hopper needs a `gh` token with the `project` scope. The trains need a deploy you can check and a rollback you trust.
+- **It takes a little setup.** rex-pair needs Rex. I use Rex's Mac app as my terminal. For this work, it's my single Claude Code coordinator, but the agents don't have to run on the Mac: most of mine run on a Linux machine that I connect to from my laptop. Hopper needs a `gh` token with the `project` scope. The trains need a deploy you can check and a rollback you trust.
 - **Usage limits are real.** A month like this uses a lot of model time. Much of what shipped in rex-pair and Hopper is about waiting out limits gracefully and falling back to another reviewer.
-- **Volume isn't value.** 455 PRs says the loop works. It doesn't say every one was worth doing. Choosing the issues is still my job.
+- **Volume isn't value.** 455 PRs says the loop works. It doesn't say every one was worth doing. My job is still choosing the issues, working through how each one should behave, writing the spec, and giving the agents enough clarity to plan and build.
 
 ## Links
 
