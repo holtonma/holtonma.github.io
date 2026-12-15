@@ -8,7 +8,10 @@ TocOpen: false
 date: 2026-12-15T15:00:00-05:00
 author: "Mark Holton"
 draft: true
-# TODO(Mark): cover image and alt text, as in Exploring Rex (Part 1).
+cover:
+    image: "/images/shipped-last-month-hero.jpg"
+    alt: "A factory production line. On the left, grain falls into a farm hopper, and grain and paper cards pour down its chute into a rail car. In the middle, two terminal windows joined by a glass tube carrying a locked folder: in one, a robot in a hard hat drafts a blueprint; in the other, a robot in goggles holds a green check stamp and gives a thumbs up. On the right, a man in an orange safety vest with a clipboard stands beside a train of grain cars marked with green checks, as its engine steams out through an archway toward farm fields at sunrise."
+    caption: "Ideas go in the hopper, one agent drafts, another reviews, and the train carries the finished work to production."
 ---
 
 <!-- DRAFT NOTES (delete before publishing)
@@ -21,9 +24,12 @@ draft: true
 - Every "Screenshot placeholder" block is for an image only Mark can take. Suggested file names are under /images/.
 -->
 
+![A factory production line. On the left, grain falls into a farm hopper, and grain and paper cards pour down its chute into a rail car. In the middle, two terminal windows joined by a glass tube carrying a locked folder: in one, a robot in a hard hat drafts a blueprint; in the other, a robot in goggles holds a green check stamp and gives a thumbs up. On the right, a man in an orange safety vest with a clipboard stands beside a train of grain cars marked with green checks, as its engine steams out through an archway toward farm fields at sunrise.](/images/shipped-last-month-hero.jpg)
+*Ideas go in the hopper, one agent drafts, another reviews, and the train carries the finished work to production.*
+
 ## Preface
 
-This time is more productive than ever. Being able to run loops with my agents, with adversarial reviews of plans and of diffs, unlocked the ability for me to ship continuously from the issues I create in my spare time.
+This time is more productive than ever. Once good guardrails are in place, being able to run loops with my agents, with adversarial reviews of plans and of diffs, unlocks the ability for me to ship continuously, and in many ways unattended, from the issues I create in my spare time.
 
 That's the whole post in one sentence. The rest is the work behind it: what each repo is, why I'm building them, and what shipped in the last month. I also [posted about it on X](https://x.com/MarkHolton/status/2132825944289145075).
 
@@ -59,7 +65,7 @@ The shape of the month matters more than the total. rex-pair went live on Decemb
 
 My personal projects used to be limited to nights and weekends, when I had time to work on them. Since I created rex-pair and Hopper, my dev box, which I connect to over SSH from my laptop, runs nearly continuously and autonomously, even while I sleep. I feed it GitHub issues. It plans, reviews, updates, reviews again, and ships to production.
 
-You can see it in my token usage since Thanksgiving, when I started this:
+You can see the shift around Thanksgiving, when I started this. The agents aren't waiting on me for every step anymore: they plan, review and check each other's work, and come to me when there's a decision only I can make. I answer those in my spare time, and they pick it up from there.
 
 <p>
 <img src="/images/shipped-last-month-claude-usage.png" alt="Claude Code's Stats screen, with a heatmap of daily use from January to December. Use is scattered for most of the year, then turns into a solid block of the brightest color from late November into December. Below it: 18.3 billion total tokens, 586 sessions, 88 active days out of 358, a current streak of 24 days, and December 12 as the most active day." width="582" style="display:block;margin:0 auto">
