@@ -1,6 +1,6 @@
 ---
 title: "What I Shipped Last Month, Once My Agents Could Review Each Other"
-description: "Thirty days after turning on rex-pair and building Hopper: 458 merged pull requests across five repos, 85 release trains, and what each project is and why I'm building it."
+description: "Thirty days after turning on rex-pair and building Hopper: 455 merged pull requests across four repos, 85 release trains, and what each project is and why I'm building it."
 tags: ["rex-pair", "Hopper", "Claude Code", "AI Agents", "Release Trains", "Developer Tools"]
 categories: ["ai-engineering"]
 ShowToc: true
@@ -14,8 +14,8 @@ draft: true
 <!-- DRAFT NOTES (delete before publishing)
 - Numbers come from GitHub search on Dec 15, 2026, for Nov 15 to Dec 15, 2026 (dates in UTC):
   merged PRs, commits on the default branch, issues opened and closed. Re-run them on the day you publish.
-- EyeOnMajors (holtonma/golfmajors), Notify and golfAP are private repos. They're described here by what they
-  do, with no code, file paths or guardrail lists. Mark: check every line in those three sections.
+- EyeOnMajors (holtonma/golfmajors) and Notify are private repos. They're described here by what they
+  do, with no code, file paths or guardrail lists. Mark: check every line in those two sections.
 - The Hopper series drafts (Why I built Hopper, Using Hopper, Conductor, Hopper Map) are on the branch
   claude/project-thread-yg6mb6 and aren't published yet. Links to them below are marked TODO.
 - Every "Screenshot placeholder" block is for an image only Mark can take. Suggested file names are under /images/.
@@ -41,13 +41,17 @@ It fetches from X at build time, so a plain link is the safer default. -->
 | [Hopper](https://github.com/holtonma/hopper) | A queue of GitHub issues that feeds my agents, plus release trains | 134 | 523 | 106 | 84 |
 | [rex-pair](https://github.com/holtonma/rex-pair) | A second agent reviews Claude Code's plan and diff | 26 | 76 | 27 | 18 |
 | Notify | A self-hosted email and push engine in Rust | 26 | 114 | 73 | 31 |
-| golfAP | A platform for golf associations, tournaments and clubs | 3 | 20 | 29 | 5 |
-| **Total** | | **458** | **1,895** | **496** | **317** |
+| **Total** | | **455** | **1,875** | **467** | **312** |
 
-Two caveats, because the totals flatter me a little:
+Two caveats:
 
 - **85 of those pull requests are release trains** (43 in Hopper, 42 in EyeOnMajors). A train is a PR that carries several finished PRs to production together, so the count of actual changes is closer to 370.
-- **The agents wrote most of the code.** My job was the issues, the answers to their questions, and the merge button when something needed a person. That's the point of the setup, and it's also why "commits" measures throughput, not effort.
+- **The agents wrote most of the code, inside guardrails I built.** EyeOnMajors already had guardrails, and I kept adding to them throughout: my own local GitHub Actions runners, and CI that runs tests, linting and security scans and builds the images, all the normal stuff. Beyond that, my job was the issues, the answers to the agents' questions, and the merge button when something needed a person. So "commits" measures throughput, not effort.
+
+<p>
+<img src="/images/shipped-last-month-ci.png" alt="A GitHub Actions run of EyeOnMajors' CI workflow. After a scope job, lint, scan_ruby, secrets_and_sast, scan_js, lint_js, deploy_script and image have passed, most in under 30 seconds. The test job is still running at 4 minutes 26 seconds. The changelog and brakeman_latest jobs were skipped." width="646" style="display:block;margin:0 auto">
+<em>CI for EyeOnMajors, on my own runners. Nothing ships until it's green.</em>
+</p>
 
 The shape of the month matters more than the total. rex-pair went live on December 3 and Hopper on December 4. In the two and a half weeks before that, these repos merged 4 pull requests between them. After release trains landed on December 11, they averaged about 80 merged PRs a day from December 12 to 15.
 
@@ -55,22 +59,26 @@ The shape of the month matters more than the total. rex-pair went live on Decemb
 > File: `/images/shipped-last-month-github-contributions.png`
 > Alt text: "GitHub contribution graph for November and December 2026." <!-- TODO(Mark): describe what the graph shows once you have it. -->
 
-> **Screenshot placeholder: Claude usage map.** My Claude Code usage over the same 30 days.
-> File: `/images/shipped-last-month-claude-usage.png`
-> Alt text: "Daily Claude usage from November 15 to December 15, 2026." <!-- TODO(Mark): describe what the map shows once you have it. -->
-> <!-- TODO(Mark): one line on where this view comes from, so readers can find their own. -->
+My personal projects used to be limited to nights and weekends, when I had time to work on them. Since I created rex-pair and Hopper, my dev box, which I connect to over SSH from my laptop, runs nearly continuously and autonomously, even while I sleep. I feed it GitHub issues. It plans, reviews, updates, reviews again, and ships to production.
+
+You can see it in my token usage since Thanksgiving, when I started this:
+
+<p>
+<img src="/images/shipped-last-month-claude-usage.png" alt="Claude Code's Stats screen, with a heatmap of daily use from January to December. Use is scattered for most of the year, then turns into a solid block of the brightest color from late November into December. Below it: 18.3 billion total tokens, 586 sessions, 88 active days out of 358, a current streak of 24 days, and December 12 as the most active day." width="582" style="display:block;margin:0 auto">
+<em>My personal account's Claude Code usage this year, from the Stats tab (type <code>/stats</code> in Claude Code). Most of the 18.3 billion tokens are cache reads.</em>
+</p>
 
 ## The loop that made it possible
 
 Every repo below runs the same loop. Here's the short version:
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: The loop from an issue to production
     accDescr: Flowchart. An idea becomes a GitHub issue. Hopper queues it. A Claude Code lane takes the next ready issue and writes a plan; a reviewer agent in rex-pair reviews the plan until it says SHIP. Claude implements it, and the reviewer audits the diff. The pull request joins a release train, which merges, deploys and checks it, and rolls back if a check fails. Anything an agent can't decide goes to the Needs you list for me.
     I[Idea, as a GitHub issue] --> H[Hopper queue]
     H --> L[Lane: Claude Code plans]
-    L --> R{rex-pair reviewer: SHIP?}
+    L --> R{"rex-pair<br/>reviewer:<br/>SHIP?"}
     R -- HOLD --> L
     R -- SHIP --> B[Build, then diff review]
     B --> T[Release train: merge, deploy, check]
@@ -85,9 +93,8 @@ flowchart LR
 
 I wrote about how the review loop started in [Exploring Rex (Part 1)](/posts/exploring-rex-part-1-addressable-panes/). The Hopper side gets its own series. <!-- TODO(Mark): link "its own series" to /posts/why-i-built-hopper/ once that post is published. -->
 
-> **Screenshot placeholder: a rex-pair session in Rex.** Claude Code on the left, the reviewer on the right, ideally with a `VERDICT: SHIP` banner showing.
-> File: `/images/shipped-last-month-rex-pair-session.png`
-> Alt text: "A Rex window split in two: Claude Code writing a plan on the left, a reviewer pane on the right showing VERDICT: SHIP."
+![A Rex window split in two: on the left, Claude Code reports on test runs and starts the audit of its changes; on the right, a reviewer pane lists what it checked and what it didn't verify, and ends with VERDICT: SHIP.](/images/shipped-last-month-rex-pair-session.png)
+*A rex-pair diff audit in Rex: Claude Code works on the left, and the reviewer on the right ends with `VERDICT: SHIP`.*
 
 ## rex-pair: a reviewer before Claude acts
 
@@ -119,9 +126,15 @@ I wrote about how the review loop started in [Exploring Rex (Part 1)](/posts/exp
 
 Hopper ships itself on its own trains: 43 of them this month, and two were rolled back. I count the rollbacks as the safety net working, not as failures.
 
-> **Screenshot placeholder: Hopper Map on my phone.** The transit map with a train moving.
-> File: `/images/shipped-last-month-hopper-map.png`
-> Alt text: "Hopper Map on a phone: each repo drawn as a transit line, with lanes and a release train shown as cars on the line."
+![Hopper Map in a desktop browser, titled Conductor's desk: every line, one map. A box labeled Desk, you are here, sits in the center. Eight repos run out from it as colored transit lines, each starting at a hopper showing a count, crossing from my Mac through GitHub, and ending in production. The golfmajors line labels its stations Platform, Review, CI, Merge, Deploy and Verify. Counters at the top read 0 rolling, 1 car ready, 15 need you, 9 merged today.](/images/shipped-last-month-hopper-map-desk.png)
+*Every repo gets a line to production. Each one is a transit line: issues drop in at the hopper, ride through review, CI and merge, and get off in production. I'm the desk in the middle, and the red numbers are what's waiting on me. Solid lines have release trains switched on; dashed ones have them off.*
+
+The same map on my phone, zoomed in to one line:
+
+<p>
+<img src="/images/shipped-last-month-hopper-map.jpg" alt="Hopper Map on a phone: the hopper repo drawn as one orange transit line, running from a hopper marked 3 down through six stations, across areas labeled mark-macbookair-m3, GitHub and Production. Two dashed cars sit on a siding, with the label 2 need you. The end of the line is marked stopped, and the last train shipped on December 13." width="400" style="display:block;margin:0 auto">
+<em>Hopper's own line, with three issues in the hopper, two waiting on me, and its trains stopped.</em>
+</p>
 
 ## EyeOnMajors: the app the loop was built for
 
@@ -130,7 +143,7 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 
 **What it is.** [EyeOnMajors](https://eyeonmajors.com) is fantasy golf for golf's four men's majors. You pick six golfers, all six have to make the cut, and you play against your group. It runs on Rails, and now in iPhone and Android apps.
 
-**Why I'm building it.** <!-- TODO(Mark): one or two sentences in your words. --> It's the oldest thing I run, and it's the project where all of this loop gets tested against real users, real deploys and a real calendar: the Masters is in April.
+**Why I'm building it.** I started building this app on Rails way back in 2007, then stopped for a while. In the last few years I brought it back. It's where I enjoy the majors with friends and family, and it's also my testing ground: a place to explore techniques, learn and grow. Since creating rex-pair and Hopper, I've been unleashing all my ideas on it, even an iPhone and an Android app. And it has real users, real deploys and a real deadline: the Masters is in April.
 
 **What shipped this month:**
 
@@ -141,9 +154,10 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 - **Onboarding and analytics.** A simpler group setup, an onboarding funnel report, and a Monday email with the week's numbers.
 - **Release trains.** 42 trains this month, and four of them were reverted.
 
-> **Screenshot placeholder: EyeOnMajors on a phone.** The Masters page or the Top 20 page, in the iPhone or Android app.
-> File: `/images/shipped-last-month-eyeonmajors-app.png`
-> Alt text: "The EyeOnMajors app on a phone, showing the Masters page."
+<p>
+<img src="/images/shipped-last-month-eyeonmajors-app.jpg" alt="The EyeOnMajors app on an Android phone, showing the final 2026 Hero World Challenge leaderboard. Scottie Scheffler leads at 22 under par, followed by Cameron Young at 20 under, each golfer with an illustrated portrait. Tabs along the bottom read Groups, My Teams &amp; Stats, and Pro Leaderboard." width="360" style="display:block;margin:0 auto;border:1px solid var(--border)">
+<em>The <a href="https://eyeonmajors.com/majors">EyeOnMajors</a> Android app, with the Pro Leaderboard from the 2026 Hero World Challenge.</em>
+</p>
 
 ## Notify: email and push I can run myself
 
@@ -155,14 +169,6 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 
 **What shipped this month:** the repo started on December 5. By December 7 the local email engine (milestone 1) worked end to end: it accepts, queues, retries and recovers. Milestone 2, real sending through SES, is under way, with rate limits, quota holds and delivery events. Mutation tests run every night, and survivors get filed as issues.
 
-## golfAP: just getting started
-
-<!-- TODO(Mark): keep, cut or shorten. golfAP is private and early. -->
-
-**What it is.** golfAP is the Golf Association Platform: registration, leaderboards and official records for golf associations, tournament hosts and clubs.
-
-**What shipped this month:** a fresh start. I replaced a 2011 Rails 3.1 stub with an empty Rails 8 app that has every guardrail from EyeOnMajors, then added sign-in, organizations and site admins.
-
 ## Behind the scenes
 
 <!-- TODO(Mark): a sentence or two in your words about the machines. Keep host names and addresses out. -->
@@ -173,9 +179,8 @@ The lanes and trains run on my own machines, and CI runs on self-hosted runners 
 > File: `/images/shipped-last-month-terminal.png`
 > Alt text: "A terminal with several panes, each a Claude Code lane working on a different issue."
 
-> **Screenshot placeholder: htop.** The home lab box during a busy train, with every core in use.
-> File: `/images/shipped-last-month-htop.png`
-> Alt text: "htop on a home lab server with all CPU cores busy while lanes and a release train run."
+![A Rex window with three monitoring panes on a home lab server. Top left, lane-top lists each Hopper lane with its issue, threads and memory; hopper-lane1 is using 10.4 threads. Top right, glances shows CPU at 97.1% and a list of CPU overload warnings. Along the bottom, htop shows all 16 threads busy, above a process list full of Hopper test runs.](/images/shipped-last-month-htop.png)
+*The home lab box at work: `lane-top` (top left) shows what each Hopper lane is using, with glances beside it and htop below.*
 
 ## What changed for me
 
@@ -188,7 +193,7 @@ The lanes and trains run on my own machines, and CI runs on self-hosted runners 
 
 - **It takes setup.** rex-pair needs Rex, which is macOS only for now. Hopper needs a `gh` token with the `project` scope. The trains need a deploy you can check and a rollback you trust.
 - **Usage limits are real.** A month like this uses a lot of model time. Much of what shipped in rex-pair and Hopper is about waiting out limits gracefully and falling back to another reviewer.
-- **Volume isn't value.** 458 PRs says the loop works. It doesn't say every one was worth doing. Choosing the issues is still my job.
+- **Volume isn't value.** 455 PRs says the loop works. It doesn't say every one was worth doing. Choosing the issues is still my job.
 
 ## Links
 
