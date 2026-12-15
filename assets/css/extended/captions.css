@@ -12,3 +12,9 @@
     text-wrap: balance;   /* even lines, no lone last word */
     color: var(--secondary);
 }
+
+/* Mermaid diagrams narrower than the column sit in the middle of it. */
+.post-content pre.mermaid svg {
+    display: block;
+    margin: 0 auto;
+}
