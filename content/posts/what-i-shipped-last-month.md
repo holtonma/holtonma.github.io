@@ -25,9 +25,7 @@ draft: true
 
 This time is more productive than ever. Being able to run loops with my agents, with adversarial reviews of plans and of diffs, unlocked the ability for me to ship continuously from the issues I create in my spare time.
 
-That's the whole post in one sentence. The rest is the receipts: what each repo is, why I'm building it, and what shipped between November 15 and December 15, 2026.
-
-I also posted about it on X: [here's the thread](https://x.com/MarkHolton/status/2132825944289145075).
+That's the whole post in one sentence. The rest is the work behind it: what each repo is, why I'm building them, and what shipped in the last month. I also [posted about it on X](https://x.com/MarkHolton/status/2132825944289145075).
 
 <!-- TODO(Mark): if you'd like the post embedded rather than linked, Hugo has an x shortcode:
 {{</* x user="MarkHolton" id="2132825944289145075" */>}}
