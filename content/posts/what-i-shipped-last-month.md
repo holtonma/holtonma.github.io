@@ -165,11 +165,11 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 
 <!-- TODO(Mark): review this section. The repo is private; it's described by kind only. Remove it if Notify isn't public yet. -->
 
-**What it is.** Notify is a self-hosted notification engine in Rust, for my side efforts at [Nora Foundry](https://norafoundry.dev). One binary sends email through Amazon SES and push through Firebase Cloud Messaging, and adds a durable queue, one API, and an answer to "why didn't this notification arrive?"
+**What it is.** Notify is a self-hosted notification engine in Rust, for my [side hobby and learning efforts](https://norafoundry.dev) when I'm not at my [day job](/about/). One binary sends email through Amazon SES and push through Firebase Cloud Messaging, and adds a durable queue, one API, and an answer to "why didn't this notification arrive?"
 
-**Why I'm building it.** My apps need to reach people reliably, and I want to own that path rather than rent it. <!-- TODO(Mark): your own reason, if this isn't it. -->
+**Why I'm building it.** My apps need to reach people reliably, and I want to own that path rather than rent it. I've had some of these ideas for years, and now, more than ever, I feel like I have the power to unlock them and bring them to life. So I want to explore them when I can.
 
-**How it's planned.** Notify is where I'm trying spec-driven development with [OpenSpec](https://github.com/Fission-AI/OpenSpec). A big piece of work starts as a change in the repo: a proposal, a design, specs and a task list, all there for the agents to plan and build from. I tried it on EyeOnMajors too, but haven't adopted it there. Claude compared it with my usual planning on one issue, and recommended skipping the tool but borrowing two habits: read the code before drafting, and write WHEN/THEN scenarios for behavior users can see. I may still move it over, depending on how it goes in Notify.
+**How it's planned.** Notify is where I'm trying spec-driven development with [OpenSpec](https://github.com/Fission-AI/OpenSpec). A big piece of work starts as a change in the repo: a proposal, a design, specs and a task list, all there for the agents to plan and build from. I tried it on EyeOnMajors too, but haven't adopted it there. I did borrow two habits from it: read the code before drafting (which is increasingly becoming "have an agent read the code before drafting"), and write WHEN/THEN scenarios for behavior users can see. I may still move it over, depending on how it goes in Notify.
 
 **What shipped this month:** the repo started on December 5. By December 7 the local email engine (milestone 1) worked end to end: it accepts, queues, retries and recovers. Milestone 2, real sending through SES, is under way, with rate limits, quota holds and delivery events. Mutation tests run every night, and survivors get filed as issues.
 
