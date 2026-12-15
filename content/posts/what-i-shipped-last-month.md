@@ -7,22 +7,12 @@ ShowToc: true
 TocOpen: false
 date: 2026-12-15T15:00:00-05:00
 author: "Mark Holton"
-draft: true
+draft: false
 cover:
     image: "/images/shipped-last-month-hero.jpg"
     alt: "A factory production line. On the left, grain falls into a farm hopper, and grain and paper cards pour down its chute into a rail car. In the middle, two terminal windows joined by a glass tube carrying a locked folder: in one, a robot in a hard hat drafts a blueprint; in the other, a robot in goggles holds a green check stamp and gives a thumbs up. On the right, a man in an orange safety vest with a clipboard stands beside a train of grain cars marked with green checks, as its engine steams out through an archway toward farm fields at sunrise."
     caption: "Ideas go in the hopper, one agent drafts, another reviews, and the train carries the finished work to production."
 ---
-
-<!-- DRAFT NOTES (delete before publishing)
-- Numbers come from GitHub search on Dec 15, 2026, for Nov 15 to Dec 15, 2026 (dates in UTC):
-  merged PRs, commits on the default branch, issues opened and closed. Re-run them on the day you publish.
-- EyeOnMajors (holtonma/golfmajors) and Notify are private repos. They're described here by what they
-  do, with no code, file paths or guardrail lists. Mark: check every line in those two sections.
-- The Hopper series drafts (Why I built Hopper, Using Hopper, Conductor, Hopper Map) are on the branch
-  claude/project-thread-yg6mb6 and aren't published yet. Links to them below are marked TODO.
-- Every "Screenshot placeholder" block is for an image only Mark can take. Suggested file names are under /images/.
--->
 
 ![A factory production line. On the left, grain falls into a farm hopper, and grain and paper cards pour down its chute into a rail car. In the middle, two terminal windows joined by a glass tube carrying a locked folder: in one, a robot in a hard hat drafts a blueprint; in the other, a robot in goggles holds a green check stamp and gives a thumbs up. On the right, a man in an orange safety vest with a clipboard stands beside a train of grain cars marked with green checks, as its engine steams out through an archway toward farm fields at sunrise.](/images/shipped-last-month-hero.jpg)
 *Ideas go in the hopper, one agent drafts, another reviews, and the train carries the finished work to production.*
@@ -33,11 +23,9 @@ This time is more productive than ever. Once good guardrails are in place, being
 
 That's the whole post in one sentence. The rest is the work behind it: what each repo is, why I'm building them, and what shipped in the last month. I also [posted about it on X](https://x.com/MarkHolton/status/2132825944289145075).
 
-<!-- TODO(Mark): if you'd like the post embedded rather than linked, Hugo has an x shortcode:
-{{</* x user="MarkHolton" id="2132825944289145075" */>}}
-It fetches from X at build time, so a plain link is the safer default. -->
-
 ## The month in numbers
+
+November 15 to December 15, 2026, across the four repos:
 
 | Repo | What it is | Merged PRs | Commits | Issues opened | Issues closed |
 |---|---|---:|---:|---:|---:|
@@ -59,9 +47,8 @@ Two caveats:
 
 The shape of the month matters more than the total. rex-pair went live on December 3 and Hopper on December 4. In the two and a half weeks before that, these repos merged 4 pull requests between them. After release trains landed on December 11, they averaged about 80 merged PRs a day from December 12 to 15.
 
-> **Screenshot placeholder: GitHub contribution graph.** The year view on my GitHub profile, cropped to show November and December 2026.
-> File: `/images/shipped-last-month-github-contributions.png`
-> Alt text: "GitHub contribution graph for November and December 2026." <!-- TODO(Mark): describe what the graph shows once you have it. -->
+![GitHub contribution graph showing 4,188 contributions in the last year. Most days are empty or the darkest green from December 2025 through early December 2026. A few squares brighten around December 5, 2026, and those from December 11 to 15 are the brightest of the year. A tooltip reads: 414 contributions on December 12th.](/images/shipped-last-month-github-contributions.png)
+*My GitHub contributions over the last year, most of the recent ones made by agents. The squares start to brighten just after rex-pair and Hopper went live, and take off once release trains landed on December 11.*
 
 My personal projects used to be limited to nights and weekends, when I had time to work on them. Since I created rex-pair and Hopper, my dev box, which I connect to over SSH from my laptop, runs nearly continuously and autonomously, even while I sleep. I feed it GitHub issues. It plans, reviews, updates, reviews again, and ships to production.
 
@@ -95,7 +82,7 @@ flowchart TD
 3. **rex-pair reviews the plan, then the diff.** A second model, with its own clean context, reviews Claude's plan until it says `SHIP`, and audits the changes after.
 4. **The conductor ships.** Finished PRs ride a release train to production, and a failed check rolls the train back.
 
-I wrote about how the review loop started in [Exploring Rex (Part 1)](/posts/exploring-rex-part-1-addressable-panes/). The Hopper side gets its own series. <!-- TODO(Mark): link "its own series" to /posts/why-i-built-hopper/ once that post is published. -->
+I wrote about how the review loop started in [Exploring Rex (Part 1)](/posts/exploring-rex-part-1-addressable-panes/). The Hopper side gets its own series.
 
 ![A Rex window split in two: on the left, Claude Code reports on test runs and starts the audit of its changes; on the right, a reviewer pane lists what it checked and what it didn't verify, and ends with VERDICT: SHIP.](/images/shipped-last-month-rex-pair-session.png)
 *A rex-pair diff audit in Rex: Claude Code works on the left, and the reviewer on the right ends with `VERDICT: SHIP`.*
@@ -144,9 +131,6 @@ The same map on my phone, zoomed in to one line:
 
 ## EyeOnMajors: the app the loop was built for
 
-<!-- TODO(Mark): review this whole section. The repo is private; everything below is described from merged PR titles,
-with no code or file names. Cut anything you'd rather not say in public. -->
-
 **What it is.** [EyeOnMajors](https://eyeonmajors.com) is fantasy golf for golf's four men's majors. You pick six golfers, all six have to make the cut, and you play against your group. It runs on Rails, and now in iPhone and Android apps.
 
 **Why I'm building it.** I started building this app on Rails way back in 2007, then stopped for a while. In the last few years I brought it back. It's where I enjoy the majors with friends and family, and it's also my testing ground: a place to explore techniques, learn and grow. Since creating rex-pair and Hopper, I've been unleashing all my ideas on it, even an iPhone and an Android app. And it has real users, real deploys and a real deadline: the Masters is in April.
@@ -167,8 +151,6 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 
 ## Notify: email and push I can run myself
 
-<!-- TODO(Mark): review this section. The repo is private; it's described by kind only. Remove it if Notify isn't public yet. -->
-
 **What it is.** Notify is a self-hosted notification engine in Rust, for my [side hobby and learning efforts](https://norafoundry.dev) when I'm not at my [day job](/about/). One binary sends email through Amazon SES and push through Firebase Cloud Messaging, and adds a durable queue, one API, and an answer to "why didn't this notification arrive?"
 
 **Why I'm building it.** My apps need to reach people reliably, and I want to own that path rather than rent it. I've had some of these ideas for years, and now, more than ever, I feel like I have the power to unlock them and bring them to life. So I want to explore them when I can.
@@ -179,13 +161,7 @@ with no code or file names. Cut anything you'd rather not say in public. -->
 
 ## Behind the scenes
 
-<!-- TODO(Mark): a sentence or two in your words about the machines. Keep host names and addresses out. -->
-
 The lanes and trains run on my own machines, and CI runs on self-hosted runners in my home lab and on a MacBook Air.
-
-> **Screenshot placeholder: the terminal.** A Rex window with several lanes running at once.
-> File: `/images/shipped-last-month-terminal.png`
-> Alt text: "A terminal with several panes, each a Claude Code lane working on a different issue."
 
 ![A Rex window with three monitoring panes on a home lab server. Top left, lane-top lists each Hopper lane with its issue, threads and memory; hopper-lane1 is using 10.4 threads. Top right, glances shows CPU at 97.1% and a list of CPU overload warnings. Along the bottom, htop shows all 16 threads busy, above a process list full of Hopper test runs.](/images/shipped-last-month-htop.png)
 *The home lab box at work: `lane-top` (top left) shows what each Hopper lane is using, with glances beside it and htop below.*
@@ -196,7 +172,7 @@ The lanes and trains run on my own machines, and CI runs on self-hosted runners 
 - **Review is what makes speed safe.** A second model with a clean context catches what the first one talked itself into. A plan that has to pass review before any code is written is cheaper to fix.
 - **Rollback is what makes merging safe.** I can let trains merge because a failed check rolls the train back. There were six reverts this month across the two repos that run trains.
 - **The log became a feedback loop.** Hopper logs its actions as it goes. I can point agents at that log to see what went wrong or got stuck, and use it to improve Hopper itself.
-- **Spare time adds up.** The issues come from my spare time, and the loop turns them into shipped work while I do other things. <!-- TODO(Mark): add when and where you write issues, in your words. -->
+- **Spare time adds up.** The issues come from my spare time, and the loop turns them into shipped work while I do other things.
 
 <p style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start">
 <img src="/images/shipped-last-month-hopper-log-1.jpg" alt="Claude on a phone, summarizing two days of Hopper's log under the heading What slows the lanes, with counts it calls approximate. Stopped trains: about 15 hours in total. The fix: fewer false failures and one simple restart step. Trains called off before leaving: 43 of 89, mostly after the train's review found something." style="flex:1 1 280px;min-width:0;max-width:380px;margin:0">
