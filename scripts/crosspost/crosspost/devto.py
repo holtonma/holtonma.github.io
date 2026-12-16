@@ -6,6 +6,7 @@ public URL. build() checks each one before anything is created.
 
 from __future__ import annotations
 
+import html
 import re
 from dataclasses import dataclass, field
 
@@ -20,6 +21,7 @@ MAX_PAGES = 50
 MAX_TAGS = 4
 
 _IMAGE = re.compile(r"!\[[^\]]*\]\(<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\)")
+_HTML_IMAGE = re.compile(r'<img\s[^>]*?\bsrc="([^"]+)"')  # #small figures, written as <img width>
 _LIQUID = re.compile(r"\{%|\{\{")
 
 
@@ -122,7 +124,8 @@ class DevtoTarget:
         for m in _LIQUID.finditer(spec.markdown):
             line = spec.markdown.count("\n", 0, m.start()) + 1
             problems.append(f"line {line}: `{m.group(0)}` would be read as a Liquid tag by Dev.to")
-        urls = _IMAGE.findall(spec.markdown) + ([spec.main_image] if spec.main_image else [])
+        urls = _IMAGE.findall(spec.markdown) + [html.unescape(u) for u in _HTML_IMAGE.findall(spec.markdown)]
+        urls += [spec.main_image] if spec.main_image else []
         for url in dict.fromkeys(urls):
             if not url.startswith("https://"):
                 problems.append(f"image is not a public https URL: {url}")

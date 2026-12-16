@@ -83,6 +83,10 @@ This searches again. If nothing turns up, it asks you to check the dashboard (Dr
 
 Open `out/<post>/preview.html`, select everything, and paste it into a new Substack post. Every image in it is a local file, including the post's own images, the diagrams, and the tables, so each may need dragging into the editor by hand.
 
+## Small images (`#small`)
+
+An image marked `#small` on the blog (`![alt](/images/phone.jpg#small)`, see `assets/css/extended/layout.css`) is shown 360px wide on both targets instead of filling the column. On Substack the draft sets the image's display width (`resizeWidth`, what dragging an image smaller in the editor sets). On Dev.to it's written as `<img … width="360">`. Both previews show it at that width. Check these images in each draft before publishing.
+
 ## Dev.to
 
 Dev.to has an official API with drafts (`published: false`) and `canonical_url`, so search engines credit the blog. It has **no image upload API**, so:

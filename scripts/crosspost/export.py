@@ -156,8 +156,10 @@ def build(post: Path, targets: list[str], dry_run: bool = False) -> dict:
     }
 
 
-def write_preview(path: Path, title: str, subtitle: str, md: str) -> None:
+def write_preview(path: Path, title: str, subtitle: str, md: str, small: set[str] = frozenset()) -> None:
     html = MarkdownIt("commonmark").use(footnote_plugin).enable("table").render(md)
+    # Substack sizes #small images in the draft, not in the Markdown, so show that here.
+    small_css = "".join(f"img[src={json.dumps(s)}]{{width:{convert.SMALL_WIDTH}px}}" for s in sorted(small))
     path.write_text(
         "<!doctype html><meta charset='utf-8'>"
         "<style>body{max-width:728px;margin:40px auto;padding:0 16px;"
@@ -165,7 +167,7 @@ def write_preview(path: Path, title: str, subtitle: str, md: str) -> None:
         "pre{background:#f6f6f6;padding:12px;overflow:auto;font-size:14px}"
         "table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px}"
         "figcaption{text-align:center;color:#666;font-size:15px}"
-        "figure,img{display:block;margin:24px auto}</style>"
+        f"figure,img{{display:block;margin:24px auto}}{small_css}</style>"
         f"<h1>{title}</h1><h3 style='color:#666;font-weight:normal'>{subtitle}</h3>{html}"
     )
 
@@ -195,6 +197,7 @@ def substack_prepare(b: dict) -> dict:
         b["body"], a, REPO, b["mermaid_pngs"], b["table_pngs"], b["overrides"], b["permalink"],
         convert.substack_style(REPO),
     )
+    small = convert.small_image_refs(a, convert.substack_style(REPO), b["overrides"])
     warnings = []
     for n, t in enumerate(a.tables):
         kind = "image + list" if n in b["table_pngs"] else "list"
@@ -207,7 +210,7 @@ def substack_prepare(b: dict) -> dict:
         if subtitle != desc.strip():
             warnings.append(f"subtitle shortened to {len(subtitle)} chars (set `substack_subtitle:` to choose it)")
     (b["out"] / "substack.md").write_text(md)
-    write_preview(b["out"] / "preview-substack.html", meta.get("title", b["slug"]), subtitle, md)
+    write_preview(b["out"] / "preview-substack.html", meta.get("title", b["slug"]), subtitle, md, small)
     tags = [str(t) for t in (meta.get("substack_tags") or meta.get("tags") or [])]
     print("\n[Substack]")
     print(f"  Subtitle: {subtitle}")
@@ -215,7 +218,9 @@ def substack_prepare(b: dict) -> dict:
     for w in warnings:
         print(f"  - {w}")
     print(f"  Preview:  {b['out']}/preview-substack.html")
-    return {"markdown": md, "subtitle": subtitle, "tags": tags}
+    if small:
+        print(f"  - {len(small)} image(s) marked #small set to {convert.SMALL_WIDTH}px wide; check them in the draft")
+    return {"markdown": md, "subtitle": subtitle, "tags": tags, "small": small}
 
 
 def substack_connect(publication: str | None):
@@ -247,7 +252,10 @@ def substack_live(b: dict, prep: dict, publication: str | None) -> str:
 
     target = substack_connect(publication)
     cover = convert.local_image_path(REPO, b["cover"]) if b["cover"] else None
-    spec = DraftSpec(b["meta"]["title"], prep["subtitle"], prep["markdown"], cover)
+    spec = DraftSpec(
+        b["meta"]["title"], prep["subtitle"], prep["markdown"], cover,
+        frozenset(prep["small"]), convert.SMALL_WIDTH,
+    )
     draft = guard.create_once(target, Ledger(SUBSTACK_DIR), b["permalink"], spec)
     print(f"  ✓ Draft created (not published, not sent): {draft['url']}")
     if cover:
