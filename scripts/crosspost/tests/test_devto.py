@@ -122,6 +122,21 @@ def test_image_not_live_stops(env, monkeypatch):
     assert s.posts == [] and ledger.get(key(t.account, LINK)) is None
 
 
+def test_html_image_must_be_live_too(env, monkeypatch):
+    t, s, ledger = env
+    checked = []
+
+    def head(url, **kw):
+        checked.append(url)
+        return Resp(404 if url.endswith("small.png") else 200, None)
+
+    monkeypatch.setattr(devto.requests, "head", head)
+    md = 'Hi.\n\n<img src="https://holtonma.github.io/images/small.png" alt="x" width="360">\n'
+    with pytest.raises(guard.Stop, match="not live yet.*small.png"):
+        guard.create_once(t, ledger, LINK, spec(md), log=lambda m: None)
+    assert "https://holtonma.github.io/images/small.png" in checked
+
+
 def test_local_path_and_liquid_stop(env):
     t, s, ledger = env
     with pytest.raises(guard.Stop) as e:

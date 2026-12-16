@@ -1,6 +1,7 @@
 """The no-duplicate rules, against a fake Substack."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -212,3 +213,49 @@ def test_image_sizes_replace_the_16_9_default():
     assert doc["content"][0]["content"][0]["attrs"] | {} == {"src": "https://cdn/x.png", "width": 2400, "height": 350}
     with pytest.raises(ValueError):
         live.fix_image_sizes(doc, {})
+
+
+def test_small_images_get_a_resize_width_no_wider_than_the_file():
+    doc = {"type": "doc", "content": [
+        {"type": "image2", "attrs": {"src": "https://cdn/phone.jpg", "width": 1456, "height": 819}},
+        {"type": "image2", "attrs": {"src": "https://cdn/tiny.png", "width": 1456, "height": 819}},
+        {"type": "image2", "attrs": {"src": "https://cdn/wide.png", "width": 1456, "height": 819}},
+    ]}
+    sizes = {"https://cdn/phone.jpg": (1080, 2200), "https://cdn/tiny.png": (200, 300), "https://cdn/wide.png": (1600, 900)}
+    live.fix_image_sizes(doc, sizes, {"https://cdn/phone.jpg": 360, "https://cdn/tiny.png": 360})
+    phone, tiny, wide = (n["attrs"] for n in doc["content"])
+    assert (phone["width"], phone["height"], phone["resizeWidth"]) == (1080, 2200, 360)
+    assert tiny["resizeWidth"] == 200
+    assert "resizeWidth" not in wide
+
+
+def test_build_body_sizes_small_images_by_their_local_path(tmp_path):
+    from PIL import Image
+
+    phone, wide = tmp_path / "phone.png", tmp_path / "wide.png"
+    Image.new("RGB", (1080, 2200)).save(phone)
+    Image.new("RGB", (1600, 900)).save(wide)
+
+    class FakeApi:
+        def get_user_id(self):
+            return 1
+
+        def get_image(self, path):
+            return {"url": f"https://cdn/{Path(path).name}"}
+
+    md = f"![Phone]({phone} \"Cap\")\n\n![Wide]({wide})\n"
+    spec = live.DraftSpec("T", "S", md, None, frozenset({str(phone)}), 360)
+    body = live.build_body(FakeApi(), spec)
+    doc = json.loads(body["draft_body"]) if isinstance(body["draft_body"], str) else body["draft_body"]
+    images = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("type") == "image2":
+                images[node["attrs"]["src"]] = node["attrs"]
+            for child in node.get("content") or []:
+                walk(child)
+
+    walk(doc)
+    assert images["https://cdn/phone.png"]["resizeWidth"] == 360
+    assert images["https://cdn/wide.png"]["resizeWidth"] == 728  # python-substack's full-column default

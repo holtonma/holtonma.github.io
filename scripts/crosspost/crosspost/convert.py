@@ -81,6 +81,7 @@ class Figure:
     caption: str | None
     start: int
     end: int
+    small: bool = False  # marked #small on the blog: show it narrow on the targets too
 
 
 @dataclass
@@ -232,9 +233,11 @@ def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where:
             a.problems.append(f"{where}: inline HTML ({c.content!r})")
         elif c.type == "footnote_ref":
             a.footnote_refs += 1
+    small = False
     for img in images:
-        # Hugo-only display hints like #small (see layout.css) aren't part of the file name.
-        src = img.attrs.get("src", "").split("#", 1)[0]
+        # Display hints like #small (see layout.css) aren't part of the file name.
+        src, _, fragment = img.attrs.get("src", "").partition("#")
+        small = fragment == "small"
         img.attrs["src"] = src
         a.images.append(src)
         if not src.startswith("/images/"):
@@ -246,7 +249,7 @@ def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where:
     caption, ok = _caption_of(children)
     if in_paragraph and ok:
         img = images[0]
-        a.figures.append(Figure(img.attrs.get("src", ""), img.content, caption, tok.map[0], tok.map[1]))
+        a.figures.append(Figure(img.attrs.get("src", ""), img.content, caption, tok.map[0], tok.map[1], small))
     else:
         a.problems.append(
             f"{where}: image shares its paragraph with other content; "
@@ -303,6 +306,16 @@ def _md_image(alt: str, path: Path | str, caption: str | None = None) -> str:
     return f"![{alt}]({target})"
 
 
+# Display width, in CSS pixels, for images marked #small. layout.css caps them at 420
+# on the blog; 360 keeps a phone screenshot to about one screen's height.
+SMALL_WIDTH = 360
+
+
+def small_image_refs(analysis: Analysis, style: Style, image_overrides: dict[str, Path]) -> set[str]:
+    """What style.locate gives for each #small figure, as written into the rewritten Markdown."""
+    return {style.locate(image_overrides.get(f.src) or f.src) for f in analysis.figures if f.small}
+
+
 def local_image_path(repo: Path, src: str) -> Path:
     return (repo / "static" / src.lstrip("/")).resolve()
 
@@ -331,11 +344,22 @@ def substack_style(repo: Path) -> Style:
     return Style(locate=locate, tables="list", captions="title", escape_dollars=True)
 
 
-def figure_markdown(style: Style, alt: str, ref, caption: str | None) -> str:
+def _html_escape(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def figure_markdown(style: Style, alt: str, ref, caption: str | None, small: bool = False) -> str:
     target = style.locate(ref)
-    if caption and style.captions == "figcaption":
-        safe = caption.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        return _md_image(alt, target) + f"\n<figcaption>{safe}</figcaption>"
+    if style.captions == "figcaption":
+        # Dev.to keeps an <img> width; a Markdown image always fills the column.
+        if small:
+            image = f'<img src="{_html_escape(target)}" alt="{_html_escape(alt)}" width="{SMALL_WIDTH}">'
+        else:
+            image = _md_image(alt, target)
+        if caption:
+            safe = caption.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            return image + f"\n<figcaption>{safe}</figcaption>"
+        return image
     return _md_image(alt, target, caption)
 
 
@@ -371,7 +395,7 @@ def rewrite(
             replacements.append((table.start, table.end, block))
     for fig in analysis.figures:
         ref = image_overrides.get(fig.src) or fig.src
-        replacements.append((fig.start, fig.end, figure_markdown(style, fig.alt, ref, fig.caption)))
+        replacements.append((fig.start, fig.end, figure_markdown(style, fig.alt, ref, fig.caption, fig.small)))
     site = "{0.scheme}://{0.netloc}".format(urlsplit(permalink))
     for v in analysis.videos:
         block = _md_image(v.alt, style.locate(v.poster)) + f"\n\n[▶ Watch the video on the blog]({site}{v.src})"

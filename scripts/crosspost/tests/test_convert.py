@@ -2,7 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from crosspost.convert import analyze, escape_dollars, rewrite, table_to_list
+from crosspost.convert import (
+    SMALL_WIDTH,
+    Style,
+    analyze,
+    escape_dollars,
+    rewrite,
+    small_image_refs,
+    table_to_list,
+)
 
 REPO = Path(__file__).resolve().parents[3]
 POSTS = REPO / "content" / "posts"
@@ -76,6 +84,31 @@ def test_small_fragment_is_dropped_from_image_src():
     assert a.problems == []
     assert a.images == ["/images/x.png"]
     assert a.figures[0].src == "/images/x.png"
+
+
+def test_small_figure_is_marked_and_others_are_not():
+    a = analyze("![Narrow](/images/x.png#small)\n*Cap*\n\n![Wide](/images/y.png)\n")
+    assert [(f.src, f.small) for f in a.figures] == [("/images/x.png", True), ("/images/y.png", False)]
+
+
+def test_small_figure_gets_an_html_width_for_devto():
+    body = '![A "phone" & more](/images/x.png#small)\n*Cap*\n\n![Wide](/images/y.png)\n'
+    style = Style(locate=lambda ref: f"https://example.com{ref}", tables="markdown", captions="figcaption")
+    md = rewrite(body, analyze(body), REPO, [], {}, {}, "https://example.com/p/", style)
+    assert (
+        f'<img src="https://example.com/images/x.png" alt="A &quot;phone&quot; &amp; more" width="{SMALL_WIDTH}">\n'
+        "<figcaption>Cap</figcaption>"
+    ) in md
+    assert "![Wide](https://example.com/images/y.png)" in md
+
+
+def test_small_figure_stays_markdown_for_substack_and_is_listed():
+    body = "![Narrow](/images/x.png#small)\n*Cap*\n\n![Wide](/images/y.png)\n"
+    style = Style(locate=lambda ref: f"/local{ref}")
+    a = analyze(body)
+    md = rewrite(body, a, REPO, [], {}, {}, "https://example.com/p/", style)
+    assert '![Narrow](/local/images/x.png "Cap")' in md
+    assert small_image_refs(a, style, {}) == {"/local/images/x.png"}
 
 
 def test_dollars_escaped_outside_code_only():

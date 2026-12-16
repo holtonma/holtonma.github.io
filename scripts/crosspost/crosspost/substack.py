@@ -19,6 +19,9 @@ class DraftSpec:
     subtitle: str
     markdown: str
     cover_image: Path | None
+    # Local image paths, as written in markdown, to show at small_width (#small on the blog).
+    small_images: frozenset[str] = frozenset()
+    small_width: int = 360
 
 
 def base_url(api) -> str:
@@ -45,13 +48,19 @@ def image_size(path: str) -> tuple[int, int]:
         return im.size
 
 
-def fix_image_sizes(doc: dict, sizes: dict[str, tuple[int, int]]) -> int:
+def fix_image_sizes(
+    doc: dict, sizes: dict[str, tuple[int, int]], small: dict[str, int] | None = None
+) -> int:
     """Set each image node's width/height to the real file's.
 
     python-substack 0.10.0 stamps every image 1456x819 (16:9), and Substack's
     published page lays the image out at that ratio, squashing anything taller
     or wider. Returns how many nodes were fixed; raises if a size is unknown.
+
+    small maps an uploaded image URL to a display width. It goes in resizeWidth,
+    the attribute Substack's editor sets when an image is dragged smaller.
     """
+    small = small or {}
     fixed = 0
 
     def walk(node):
@@ -62,6 +71,8 @@ def fix_image_sizes(doc: dict, sizes: dict[str, tuple[int, int]]) -> int:
                 if attrs["src"] not in sizes:
                     raise ValueError(f"no known size for image {attrs['src']}")
                 attrs["width"], attrs["height"] = sizes[attrs["src"]]
+                if attrs["src"] in small:
+                    attrs["resizeWidth"] = min(small[attrs["src"]], attrs["width"])
                 fixed += 1
             for child in node.get("content") or []:
                 walk(child)
@@ -75,11 +86,15 @@ def build_body(api, spec: DraftSpec) -> dict:
     from substack.post import Post
 
     sizes: dict[str, tuple[int, int]] = {}
+    small: dict[str, int] = {}
+    small_paths = {Path(p) for p in spec.small_images}
     upload = api.get_image
 
     def recording_upload(path):
         result = upload(path)
         sizes[result["url"]] = image_size(path)
+        if Path(path) in small_paths:
+            small[result["url"]] = spec.small_width
         return result
 
     post = Post(
@@ -94,7 +109,7 @@ def build_body(api, spec: DraftSpec) -> dict:
         post.from_markdown(spec.markdown, api=api)
     finally:
         api.get_image = upload
-    fix_image_sizes(post.draft_body, sizes)
+    fix_image_sizes(post.draft_body, sizes, small)
     return post.get_draft()
 
 
