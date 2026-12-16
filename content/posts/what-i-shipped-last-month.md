@@ -40,10 +40,8 @@ Two caveats:
 - **85 of those pull requests are release trains** (43 in Hopper, 42 in EyeOnMajors). A train is a PR that carries several finished PRs to production together, so the count of actual changes is closer to 370.
 - **The agents wrote most of the code, inside guardrails I built.** EyeOnMajors already had guardrails, and I kept adding to them throughout: my own local GitHub Actions runners, and CI that runs tests, linting and security scans and builds the images, all the normal stuff. Beyond that, my job was the issues, the answers to the agents' questions, and the merge button when something needed a person. So "commits" measures throughput, not effort.
 
-<p>
-<img src="/images/shipped-last-month-ci.png" alt="A GitHub Actions run of EyeOnMajors' CI workflow. After a scope job, lint, scan_ruby, secrets_and_sast, scan_js, lint_js, deploy_script and image have passed, most in under 30 seconds. The test job is still running at 4 minutes 26 seconds. The changelog and brakeman_latest jobs were skipped." width="646" style="display:block;margin:0 auto">
-<em>CI for EyeOnMajors, on my own runners. Nothing ships until it's green.</em>
-</p>
+![A GitHub Actions run of EyeOnMajors' CI workflow. After a scope job, lint, scan_ruby, secrets_and_sast, scan_js, lint_js, deploy_script and image have passed, most in under 30 seconds. The test job is still running at 4 minutes 26 seconds. The changelog and brakeman_latest jobs were skipped.](/images/shipped-last-month-ci.png)
+*CI for EyeOnMajors, on my own runners. Nothing ships until it's green.*
 
 The shape of the month matters more than the total. rex-pair went live on December 3 and Hopper on December 4. In the two and a half weeks before that, these repos merged 4 pull requests between them. After release trains landed on December 11, they averaged about 80 merged PRs a day from December 12 to 15.
 
@@ -54,10 +52,8 @@ My personal projects used to be limited to nights and weekends, when I had time 
 
 You can see the shift around Thanksgiving, when I started this. The agents aren't waiting on me for every step anymore: they plan, review and check each other's work, and come to me when there's a decision only I can make. I answer those in my spare time, and they pick it up from there.
 
-<p>
-<img src="/images/shipped-last-month-claude-usage.png" alt="Claude Code's Stats screen, with a heatmap of daily use from January to December. Use is scattered for most of the year, then turns into a solid block of the brightest color from late November into December. Below it: 18.3 billion total tokens, 586 sessions, 88 active days out of 358, a current streak of 24 days, and December 12 as the most active day." width="582" style="display:block;margin:0 auto">
-<em>My personal account's Claude Code usage this year, from the Stats tab (type <code>/stats</code> in Claude Code). Most of the 18.3 billion tokens are cache reads.</em>
-</p>
+![Claude Code's Stats screen, with a heatmap of daily use from January to December. Use is scattered for most of the year, then turns into a solid block of the brightest color from late November into December. Below it: 18.3 billion total tokens, 586 sessions, 88 active days out of 358, a current streak of 24 days, and December 12 as the most active day.](/images/shipped-last-month-claude-usage.png)
+*My personal account's Claude Code usage this year, from the Stats tab (type `/stats` in Claude Code). Most of the 18.3 billion tokens are cache reads.*
 
 ## The loop that made it possible
 
@@ -124,10 +120,8 @@ Hopper ships itself on its own trains: 43 of them this month, and two were rolle
 
 The same map on my phone, zoomed in to one line:
 
-<p>
-<img src="/images/shipped-last-month-hopper-map.jpg" alt="Hopper Map on a phone: the hopper repo drawn as one orange transit line, running from a hopper marked 3 down through six stations, across areas labeled mark-macbookair-m3, GitHub and Production. Two dashed cars sit on a siding, with the label 2 need you. The end of the line is marked stopped, and the last train shipped on December 13." width="400" style="display:block;margin:0 auto">
-<em>Hopper's own line, with three issues in the hopper, two waiting on me, and its trains stopped.</em>
-</p>
+![Hopper Map on a phone: the hopper repo drawn as one orange transit line, running from a hopper marked 3 down through six stations, across areas labeled mark-macbookair-m3, GitHub and Production. Two dashed cars sit on a siding, with the label 2 need you. The end of the line is marked stopped, and the last train shipped on December 13.](/images/shipped-last-month-hopper-map.jpg#small)
+*Hopper's own line, with three issues in the hopper, two waiting on me, and its trains stopped.*
 
 ## EyeOnMajors: the app the loop was built for
 
@@ -144,10 +138,8 @@ The same map on my phone, zoomed in to one line:
 - **Onboarding and analytics.** A simpler group setup, an onboarding funnel report, and a Monday email with the week's numbers.
 - **Release trains.** 42 trains this month, and four of them were reverted.
 
-<p>
-<img src="/images/shipped-last-month-eyeonmajors-app.jpg" alt="The EyeOnMajors app on an Android phone, showing the final 2026 Hero World Challenge leaderboard. Scottie Scheffler leads at 22 under par, followed by Cameron Young at 20 under, each golfer with an illustrated portrait. Tabs along the bottom read Groups, My Teams &amp; Stats, and Pro Leaderboard." width="360" style="display:block;margin:0 auto;border:1px solid var(--border)">
-<em>The <a href="https://eyeonmajors.com/majors">EyeOnMajors</a> Android app, with the Pro Leaderboard from the 2026 Hero World Challenge.</em>
-</p>
+![The EyeOnMajors app on an Android phone, showing the final 2026 Hero World Challenge leaderboard. Scottie Scheffler leads at 22 under par, followed by Cameron Young at 20 under, each golfer with an illustrated portrait. Tabs along the bottom read Groups, My Teams & Stats, and Pro Leaderboard.](/images/shipped-last-month-eyeonmajors-app.jpg#small)
+*The EyeOnMajors Android app, with the Pro Leaderboard from the 2026 Hero World Challenge.*
 
 ## Notify: email and push I can run myself
 
@@ -163,10 +155,8 @@ The same map on my phone, zoomed in to one line:
 
 The lanes and trains run on my own machines, and CI runs on self-hosted runners in my home lab and on a MacBook Air.
 
-<p>
-<img src="/images/shipped-last-month-rex-sessions.png" alt="Rex's session menu, grouped by machine. Under This Mac are seven sessions, including OneDesk-golfmajors-hopper-rex-pair, which is selected, and blog-post. Under agents@pop-os.local, the Linux machine, are six more, including conductor-golfmajors, conductor-hopper, lane-hopper-2 and lane-golfmajors-1. Blue dots mark conductor-hopper and the two lanes." width="400" style="display:block;margin:0 auto">
-<em>One Rex menu, two machines: my own sessions on the Mac, and the conductors and lanes on the Linux box.</em>
-</p>
+![Rex's session menu, grouped by machine. Under This Mac are seven sessions, including OneDesk-golfmajors-hopper-rex-pair, which is selected, and blog-post. Under agents@pop-os.local, the Linux machine, are six more, including conductor-golfmajors, conductor-hopper, lane-hopper-2 and lane-golfmajors-1. Blue dots mark conductor-hopper and the two lanes.](/images/shipped-last-month-rex-sessions.png#small)
+*One Rex menu, two machines: my own sessions on the Mac, and the conductors and lanes on the Linux box.*
 
 ![A Rex window with three monitoring panes on a home lab server. Top left, lane-top lists each Hopper lane with its issue, threads and memory; hopper-lane1 is using 10.4 threads. Top right, glances shows CPU at 97.1% and a list of CPU overload warnings. Along the bottom, htop shows all 16 threads busy, above a process list full of Hopper test runs.](/images/shipped-last-month-htop.png)
 *The home lab box at work: `lane-top` (top left) shows what each Hopper lane is using, with glances beside it and htop below.*
@@ -179,11 +169,10 @@ The lanes and trains run on my own machines, and CI runs on self-hosted runners 
 - **The log became a feedback loop.** Hopper logs its actions as it goes. I can point agents at that log to see what went wrong or got stuck, and use it to improve Hopper itself.
 - **Spare time adds up.** The issues come from my spare time, and the loop turns them into shipped work while I do other things.
 
-<p style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start">
-<img src="/images/shipped-last-month-hopper-log-1.jpg" alt="Claude on a phone, summarizing two days of Hopper's log under the heading What slows the lanes, with counts it calls approximate. Stopped trains: about 15 hours in total. The fix: fewer false failures and one simple restart step. Trains called off before leaving: 43 of 89, mostly after the train's review found something." style="flex:1 1 280px;min-width:0;max-width:380px;margin:0">
-<img src="/images/shipped-last-month-hopper-log-2.jpg" alt="The same summary, continued. The fix for called-off trains: catch problems in each item's own review. Lanes colliding: 43 items sent back for conflicts; don't give two lanes work on the same files. Questions: about 34 items parked; answer them while the item is being prepared. Failed tests: about 17 items sent back." style="flex:1 1 280px;min-width:0;max-width:380px;margin:0">
-<em style="flex-basis:100%">I asked Claude what Hopper's log showed for the last two days. It came back with what slows the lanes, roughly how much, and how to fix it. Those fixes become issues, which get planned and worked, and that completes the feedback loop for continuous improvement.</em>
-</p>
+![Claude on a phone, summarizing two days of Hopper's log under the heading What slows the lanes, with counts it calls approximate. Stopped trains: about 15 hours in total. The fix: fewer false failures and one simple restart step. Trains called off before leaving: 43 of 89, mostly after the train's review found something.](/images/shipped-last-month-hopper-log-1.jpg#small)
+
+![The same summary, continued. The fix for called-off trains: catch problems in each item's own review. Lanes colliding: 43 items sent back for conflicts; don't give two lanes work on the same files. Questions: about 34 items parked; answer them while the item is being prepared. Failed tests: about 17 items sent back.](/images/shipped-last-month-hopper-log-2.jpg#small)
+*I asked Claude what Hopper's log showed for the last two days. It came back with what slows the lanes, roughly how much, and how to fix it. Those fixes become issues, which get planned and worked, and that completes the feedback loop for continuous improvement.*
 
 ## Tradeoffs
 

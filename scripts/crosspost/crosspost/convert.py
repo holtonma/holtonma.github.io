@@ -233,7 +233,9 @@ def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where:
         elif c.type == "footnote_ref":
             a.footnote_refs += 1
     for img in images:
-        src = img.attrs.get("src", "")
+        # Hugo-only display hints like #small (see layout.css) aren't part of the file name.
+        src = img.attrs.get("src", "").split("#", 1)[0]
+        img.attrs["src"] = src
         a.images.append(src)
         if not src.startswith("/images/"):
             a.problems.append(f"{where}: image path outside /images/ ({src})")
