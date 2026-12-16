@@ -14,6 +14,7 @@ EXPECTED_TABLES = {
     "professional-home-infrastructure.md": 1,
     "self-hosting-rails-cloudflare-tunnels.md": 2,
     "suggest-watch-rag-llm.md": 1,
+    "what-i-shipped-last-month.md": 1,
 }
 
 
@@ -68,6 +69,13 @@ def test_image_with_italic_caption_becomes_figure():
     assert a.problems == []
     (fig,) = a.figures
     assert (fig.alt, fig.caption) == ("Alt text", "The caption")
+
+
+def test_small_fragment_is_dropped_from_image_src():
+    a = analyze("![Alt](/images/x.png#small)\n*Cap*\n")
+    assert a.problems == []
+    assert a.images == ["/images/x.png"]
+    assert a.figures[0].src == "/images/x.png"
 
 
 def test_dollars_escaped_outside_code_only():
