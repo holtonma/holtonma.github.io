@@ -30,6 +30,8 @@ Rex is the terminal that let me hand the "human clipboard" job back to the agent
 
 On the first pass, I did the clipboard job by hand between two panes. Then I handed it to Claude, which read Codex’s screen with `rex capture`. Here’s where I ended up: Codex writes its review to a file Claude can read, and a hook checks that a `SHIP` verdict still matches the exact plan I’m about to approve.
 
+*Update, December 2026: see how this loop turned out a month later in [What I Shipped Last Month](/posts/what-i-shipped-last-month/).*
+
 Before I share what I did, their [public testing beta](https://www.superlogical.com/updates/public-testing-beginning) is here, and this is the first post on Rex features I find useful. Part 1 is: an adversarial review between Claude Code's plan and Codex, running side by side in a repo I am working in.
 
 ## Luddite mode: me as the human clipboard
@@ -295,6 +297,12 @@ Pairing Rex's terminal primitives with a single-file orchestrator (`codex-review
 * **Cryptographic plan enforcement:** Binding `ExitPlanMode` to the SHA-256 hash of the approved plan ensures that a `VERDICT: SHIP` applies only to the exact text Codex inspected—no silent post-verdict drift.
 * **End-to-end verification:** Auditing the `git diff` after implementation gives the code the same independent scrutiny as the design, while leaving the final judgment call—and the targeted manual checks that follow `SHIP`—squarely in your hands.
 
+
+## What came next
+
+I put these ideas to work in [What I Shipped Last Month](/posts/what-i-shipped-last-month/). For more posts like this, [subscribe by RSS](/index.xml) or browse [all posts](/posts/).
+
+I'm Mark. I build local-first tools and write about systems architecture at [Nora Foundry](https://norafoundry.dev).
 
 ## Sources
 
