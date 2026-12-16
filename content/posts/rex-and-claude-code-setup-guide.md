@@ -1,6 +1,6 @@
 ---
 title: "Rex and Claude Code: A Setup Guide for Agents That Work Beside You"
-description: "How to set up Superlogical's Rex terminal for Claude Code: install Rex, run rex skill setup, and let Claude open panes, run tests beside itself, and send work to another pane with rex split, rex send and rex capture."
+description: "How to set up Superlogical's Rex terminal for Claude Code: install Rex, run rex skill setup, let Claude run work in panes beside it with rex split, rex send and rex capture, keep agents running on Rex's server, and build your own actions into Rex."
 tags: ["Rex", "Claude Code", "AI Agents", "Developer Tools", "Terminal"]
 categories: ["ai-engineering", "hands-on-guide"]
 ShowToc: true
@@ -137,6 +137,46 @@ Claude's own session. "The focused pane" means the pane you're looking at. A nam
 Asking for the app itself to do something, such as switching your Mac to another session,
 needs Remote Control turned on in Rex's settings.
 
+## Why the server behind it matters for agents
+
+This is the part of Rex I'd point to first. Rex comes in two pieces
+([What's Rex](https://www.superlogical.com/rex/docs/what-is-rex)): a **server** that runs your
+shells and keeps each terminal's screen and history, and **clients** that show them, such as
+the Mac app, the iPhone and iPad app, and the `rex` CLI. Rex for Mac runs a server on your
+Mac for you. The server keeps going when no app is connected.
+
+For a long-running agent, that changes a few things:
+
+- **Closing the window doesn't stop the work.** Quit the app, or close the lid, and the
+  server keeps the session running. Open the app again and everything is there, with its
+  full history.
+- **Restarting the server brings back the layout.** After an update or a reboot, the server
+  restores every session, tab and pane, with their labels
+  ([Session Restore](https://www.superlogical.com/rex/docs/features/session-restore)).
+- **Claude Code comes back in the same conversation.** Claude Code is one of the agents Rex
+  resumes today: it restarts in the same pane, in the same conversation, with the flags the
+  rule keeps (such as `--model opus`). It needs the hook from `rex skill setup` and a trust
+  rule, which Rex ships for Claude Code. One catch: the resumed Claude starts with a new
+  terminal's environment, so a variable you exported by hand before starting it is gone.
+- **You can check from somewhere else.** A client can connect to several servers over a
+  local socket, SSH or Tailscale, and servers also run on Linux, FreeBSD and Windows. So an
+  agent can run on a build box while you check its badge from your phone.
+
+To see what a pane would resume, run this from inside it:
+
+```sh
+rex block call -b "$REX_BLOCK" program_resume_records
+```
+
+`chosen` is the record a restart would resume, and `trusted` says whether a rule allows it.
+One thing to know before you rely on it: Rex saves the resume command in plain text,
+flags included, so don't put a secret in Claude's command line.
+
+<!-- TODO(Mark): a real story here if you have one, like a review or a long task that kept
+     going through a restart or an app update. Also worth checking: whether a rex-pair
+     session's REX_PAIR variables survive a resume, given the note above about the
+     environment. -->
+
 ## What Claude is doing under the hood
 
 You don't need to know these commands to use Rex with Claude. But knowing them helps when
@@ -233,6 +273,65 @@ says `SHIP` for that exact plan. Part 1 covers how it started.
 
 <!-- TODO(Mark): once Part 2 is published, add a link to it here. -->
 
+## Building your own things into Rex
+
+Rex's agent skill is Rex's own: `rex skill setup` installs it, and upgrading Rex updates it.
+The Rex docs don't describe a way to bundle your own skills inside Rex. There are two ways
+to add your own, though, and I've used the second one a lot.
+
+**1. Custom actions, inside Rex.** Rex is configured in Lua, in one `init.lua`. A custom
+action is a named Lua function you define there with `rex.action`. Once it's loaded, it
+works like a built-in action: you can bind it to a key, find it in the command palette, or
+run it with `rex do` ([Custom Actions](https://www.superlogical.com/rex/docs/customize/actions)).
+That last part matters for agents: anything you can run with `rex do`, Claude can run too.
+
+Here's an action, adapted from the docs' own layout example, that opens a new tab with
+Claude Code on the left and a shell on the right:
+
+```lua
+rex.action{
+  name  = "claude_pair",
+  title = "Open Claude with a Shell Beside It",
+  run   = function(ctx, args)
+    local shell = "com.superlogical.terminal.shell"
+    local w, err = rex.session.new_window{
+      layout = rex.layout.horizontal(0.6,
+        rex.layout.block{ flavor = shell, options = { command = { "claude" } } },
+        rex.layout.block{ flavor = shell }),
+    }
+    if err ~= nil then error(err, 0) end
+    return { window_id = w.window_id }
+  end,
+}
+```
+
+Run `rex config reload`, then `rex do claude_pair`, or search the palette for its title.
+`rex actions` lists the actions the server has loaded, and
+`rex do ~/.config/rex/init.lua --action claude_pair` tries one without reloading.
+
+<!-- TODO(Mark): I haven't run this action on a Mac. Please try it, or swap in a custom action
+     you already use. If you have your own init.lua actions or other things you built into
+     Rex itself, this is the place to show them: where do they live? -->
+
+**2. Your own skills, rules and hooks on top.** The other way is to teach Claude Code your
+workflow with its own tools, and have those call `rex`. That's what rex-pair is. Its
+installer adds three things that Claude Code already reads:
+
+- a `PreToolUse` hook on `ExitPlanMode` in `~/.claude/settings.json`, the part that's
+  enforced;
+- a rule in `~/.claude/CLAUDE.md` that tells Claude how to send its plan to the review pane
+  with `rex send` and wait for the verdict;
+- the review rubric the reviewer reads.
+
+None of that lives inside Rex. It works because Rex gives every pane an address, so a rule
+in `CLAUDE.md` can say "send this to block X" and mean it. Part 1 walks through how I built
+it, step by step. [Hopper](https://github.com/holtonma/hopper), my GitHub issue queue, adds a
+Claude Code skill on top of the same idea.
+
+Two Rex flags help here. `rex skill setup --project` installs Rex's skill into the current
+repository instead of your account, so it travels with the repo. And `rex skill show` prints
+the guide the skill gives agents, so an agent without the skill can read it.
+
 ## Where it falls short
 
 Being honest about the limits:
@@ -282,11 +381,20 @@ to most ambitious:
 | `rex send-key -b NAME ctrl+c` | Sends key presses |
 | `rex capture -b NAME --trim` | Prints a pane's screen and scrollback |
 | `rex wait NAME` | Waits for a pane's program to exit |
+| `rex block call -b "$REX_BLOCK" program_resume_records` | Shows what a pane would resume after a restart |
+| `rex do ACTION` | Runs a built-in or custom action |
+| `rex actions` | Lists the custom actions the server has loaded |
 
 <!-- TODO(Mark): a closing line in your own voice. -->
 
 ## Sources
 
+- [Rex Documentation: What's Rex](https://www.superlogical.com/rex/docs/what-is-rex):
+  the server and the clients, and how sessions keep running.
+- [Rex Documentation: Session Restore](https://www.superlogical.com/rex/docs/features/session-restore):
+  what comes back after a restart, and how Claude Code resumes.
+- [Rex Documentation: Custom Actions](https://www.superlogical.com/rex/docs/customize/actions):
+  `rex.action`, `rex do` and `rex actions`.
 - [Rex Documentation: Installation](https://www.superlogical.com/rex/docs/installation):
   macOS 15 or later.
 - [Rex Documentation: Agents and `rex skill setup`](https://www.superlogical.com/rex/docs/automate/agent-skill):
