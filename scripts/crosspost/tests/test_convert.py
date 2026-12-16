@@ -111,6 +111,30 @@ def test_small_figure_stays_markdown_for_substack_and_is_listed():
     assert small_image_refs(a, style, {}) == {"/local/images/x.png"}
 
 
+def test_pair_paragraph_becomes_one_figure_shown_one_after_another():
+    body = "![First](/images/a.png#pair)\n![Second](/images/b.png#pair)\n*Both*\n"
+    a = analyze(body)
+    assert a.problems == []
+    (fig,) = a.figures
+    assert (fig.before, fig.src, fig.alt, fig.caption, fig.small) == (
+        [("/images/a.png", "First")], "/images/b.png", "Second", "Both", True
+    )
+    style = Style(locate=lambda ref: f"https://example.com{ref}", tables="markdown", captions="figcaption")
+    md = rewrite(body, a, REPO, [], {}, {}, "https://example.com/p/", style)
+    assert (
+        f'<img src="https://example.com/images/a.png" alt="First" width="{SMALL_WIDTH}">\n\n'
+        f'<img src="https://example.com/images/b.png" alt="Second" width="{SMALL_WIDTH}">\n'
+        "<figcaption>Both</figcaption>"
+    ) in md
+    sub = Style(locate=lambda ref: f"/local{ref}")
+    assert small_image_refs(a, sub, {}) == {"/local/images/a.png", "/local/images/b.png"}
+
+
+def test_two_images_in_a_paragraph_need_pair():
+    a = analyze("![First](/images/a.png)\n![Second](/images/b.png#pair)\n")
+    assert any("shares its paragraph" in p for p in a.problems)
+
+
 def test_dollars_escaped_outside_code_only():
     assert escape_dollars("cost $0.32 and `echo $HOME`") == "cost \\$0.32 and `echo $HOME`"
 
