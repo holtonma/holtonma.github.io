@@ -17,6 +17,29 @@
     margin-right: auto;
 }
 
+/* Side-by-side images: put #pair images in one paragraph, one per line, with
+   the caption on the line after them:
+     ![a](/images/a.jpg#pair)
+     ![b](/images/b.jpg#pair)
+     *Caption*
+   They sit side by side and wrap to one per row on narrow screens. */
+.post-content p:has(> img[src$="#pair"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: flex-start;
+}
+.post-content img[src$="#pair"] {
+    flex: 1 1 280px;
+    min-width: 0;
+    max-width: 380px;
+    margin: 0;
+}
+.post-content p:has(> img[src$="#pair"]) > em {
+    flex-basis: 100%;
+}
+
 /* Images carry width/height attributes (render-image.html) so the browser
    reserves their space; height:auto keeps them scaling with the column. */
 .post-content img[width][height] {

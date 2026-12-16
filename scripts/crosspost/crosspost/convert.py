@@ -81,7 +81,10 @@ class Figure:
     caption: str | None
     start: int
     end: int
-    small: bool = False  # marked #small on the blog: show it narrow on the targets too
+    small: bool = False  # marked #small or #pair on the blog: show it narrow on the targets too
+    # A #pair paragraph's earlier images, as (src, alt). They sit side by side on the
+    # blog; the targets show them one after another, the caption under the last.
+    before: list[tuple[str, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -204,19 +207,28 @@ def _caption_of(children: list[Token]) -> tuple[str | None, bool]:
     """For [image, softbreak, em_open, ..., em_close], return (caption, ok).
 
     ok is False when the paragraph holds anything other than a lone image or the
-    blog's image-plus-italic-caption pattern.
+    blog's image-plus-italic-caption pattern. A #pair paragraph has more than one
+    image, one per line, before its caption: [image, softbreak, image, ...].
     """
     kids = [c for c in children if not (c.type == "text" and not c.content.strip())]
-    if len(kids) == 1 and kids[0].type == "image":
+    n = 0
+    while n < len(kids) and kids[n].type == "image":
+        n += 1
+        if n < len(kids) and kids[n].type == "softbreak" and n + 1 < len(kids) and kids[n + 1].type == "image":
+            kids = kids[:n] + kids[n + 1 :]
+    if n > 1 and not all(k.attrs.get("src", "").endswith("#pair") for k in kids[:n]):
+        return None, False
+    rest = kids[n:]
+    if n and not rest:
         return None, True
     if (
-        len(kids) >= 4
-        and kids[0].type == "image"
-        and kids[1].type == "softbreak"
-        and kids[2].type == "em_open"
-        and kids[-1].type == "em_close"
+        n
+        and len(rest) >= 4
+        and rest[0].type == "softbreak"
+        and rest[1].type == "em_open"
+        and rest[-1].type == "em_close"
     ):
-        inner = kids[3:-1]
+        inner = rest[2:-1]
         if all(k.type in ("text", "code_inline") for k in inner):
             return "".join(k.content for k in inner).strip(), True
     return None, False
@@ -233,11 +245,12 @@ def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where:
             a.problems.append(f"{where}: inline HTML ({c.content!r})")
         elif c.type == "footnote_ref":
             a.footnote_refs += 1
+    caption, ok = _caption_of(children)  # before the loop below takes the #fragments off
     small = False
     for img in images:
-        # Display hints like #small (see layout.css) aren't part of the file name.
+        # Display hints like #small and #pair (see layout.css) aren't part of the file name.
         src, _, fragment = img.attrs.get("src", "").partition("#")
-        small = fragment == "small"
+        small = fragment in ("small", "pair")
         img.attrs["src"] = src
         a.images.append(src)
         if not src.startswith("/images/"):
@@ -246,10 +259,10 @@ def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where:
             a.warnings.append(f"{where}: image has no alt text ({src})")
     if not images:
         return
-    caption, ok = _caption_of(children)
     if in_paragraph and ok:
-        img = images[0]
-        a.figures.append(Figure(img.attrs.get("src", ""), img.content, caption, tok.map[0], tok.map[1], small))
+        img = images[-1]
+        before = [(i.attrs["src"], i.content) for i in images[:-1]]
+        a.figures.append(Figure(img.attrs["src"], img.content, caption, tok.map[0], tok.map[1], small, before))
     else:
         a.problems.append(
             f"{where}: image shares its paragraph with other content; "
@@ -313,7 +326,12 @@ SMALL_WIDTH = 360
 
 def small_image_refs(analysis: Analysis, style: Style, image_overrides: dict[str, Path]) -> set[str]:
     """What style.locate gives for each #small figure, as written into the rewritten Markdown."""
-    return {style.locate(image_overrides.get(f.src) or f.src) for f in analysis.figures if f.small}
+    return {
+        style.locate(image_overrides.get(src) or src)
+        for f in analysis.figures
+        if f.small
+        for src in [s for s, _ in f.before] + [f.src]
+    }
 
 
 def local_image_path(repo: Path, src: str) -> Path:
@@ -394,8 +412,12 @@ def rewrite(
                 block = _md_image(alt, style.locate(table_pngs[n])) + "\n\n" + block
             replacements.append((table.start, table.end, block))
     for fig in analysis.figures:
+        blocks = [
+            figure_markdown(style, alt, image_overrides.get(src) or src, None, fig.small) for src, alt in fig.before
+        ]
         ref = image_overrides.get(fig.src) or fig.src
-        replacements.append((fig.start, fig.end, figure_markdown(style, fig.alt, ref, fig.caption, fig.small)))
+        blocks.append(figure_markdown(style, fig.alt, ref, fig.caption, fig.small))
+        replacements.append((fig.start, fig.end, "\n\n".join(blocks)))
     site = "{0.scheme}://{0.netloc}".format(urlsplit(permalink))
     for v in analysis.videos:
         block = _md_image(v.alt, style.locate(v.poster)) + f"\n\n[▶ Watch the video on the blog]({site}{v.src})"

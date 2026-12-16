@@ -169,9 +169,8 @@ The lanes and trains run on my own machines, and CI runs on self-hosted runners 
 - **The log became a feedback loop.** Hopper logs its actions as it goes. I can point agents at that log to see what went wrong or got stuck, and use it to improve Hopper itself.
 - **Spare time adds up.** The issues come from my spare time, and the loop turns them into shipped work while I do other things.
 
-![Claude on a phone, summarizing two days of Hopper's log under the heading What slows the lanes, with counts it calls approximate. Stopped trains: about 15 hours in total. The fix: fewer false failures and one simple restart step. Trains called off before leaving: 43 of 89, mostly after the train's review found something.](/images/shipped-last-month-hopper-log-1.jpg#small)
-
-![The same summary, continued. The fix for called-off trains: catch problems in each item's own review. Lanes colliding: 43 items sent back for conflicts; don't give two lanes work on the same files. Questions: about 34 items parked; answer them while the item is being prepared. Failed tests: about 17 items sent back.](/images/shipped-last-month-hopper-log-2.jpg#small)
+![Claude on a phone, summarizing two days of Hopper's log under the heading What slows the lanes, with counts it calls approximate. Stopped trains: about 15 hours in total. The fix: fewer false failures and one simple restart step. Trains called off before leaving: 43 of 89, mostly after the train's review found something.](/images/shipped-last-month-hopper-log-1.jpg#pair)
+![The same summary, continued. The fix for called-off trains: catch problems in each item's own review. Lanes colliding: 43 items sent back for conflicts; don't give two lanes work on the same files. Questions: about 34 items parked; answer them while the item is being prepared. Failed tests: about 17 items sent back.](/images/shipped-last-month-hopper-log-2.jpg#pair)
 *I asked Claude what Hopper's log showed for the last two days. It came back with what slows the lanes, roughly how much, and how to fix it. Those fixes become issues, which get planned and worked, and that completes the feedback loop for continuous improvement.*
 
 ## Tradeoffs
