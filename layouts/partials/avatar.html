@@ -1,0 +1,12 @@
+{{- /* The author's photo in the header. Clicking it opens the photo larger, over a dimmed page. */ -}}
+{{- with resources.Get "images/mark-holton.jpg" }}
+{{- $small := (.Crop "330x330 Top").Resize "84x84 q88" }}
+<button type="button" class="avatar" aria-haspopup="dialog" aria-label="See a larger photo of {{ site.Params.author }}"
+    onclick="document.getElementById('avatar-photo').showModal()">
+    <img src="{{ $small.RelPermalink }}" alt="" width="28" height="28">
+</button>
+<dialog id="avatar-photo" class="avatar-photo" aria-label="Photo of {{ site.Params.author }}" onclick="this.close()">
+    <img src="{{ .RelPermalink }}" alt="{{ site.Params.author }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+    <button type="button" class="avatar-close" aria-label="Close">&times;</button>
+</dialog>
+{{- end }}
