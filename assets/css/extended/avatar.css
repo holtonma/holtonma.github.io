@@ -1,0 +1,52 @@
+/* The author's photo beside the name in the header, and its larger version (partials/avatar.html). */
+.avatar {
+    display: flex;
+    align-items: center;
+    margin-inline: -8px 0;
+    padding: 8px;
+    cursor: zoom-in;
+}
+
+.avatar img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--tertiary);
+}
+
+.avatar:focus-visible img,
+.avatar-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.avatar-photo {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    overflow: visible;
+    line-height: 1;
+    cursor: zoom-out;
+}
+
+.avatar-photo::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.avatar-photo img {
+    width: min(360px, 80vw);
+    height: auto;
+    border-radius: 50%;
+}
+
+.avatar-close {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+}
