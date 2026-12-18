@@ -1,0 +1,144 @@
+/* A calmer, more polished page, after the Rex docs (superlogical.com/rex/docs):
+   softer body text, lighter headings, quiet links, tables in a rounded box with
+   hairline rows, and a see-through header that stays put. Named z- so it loads
+   last and wins over the other extended files (they load A-Z). */
+
+:root {
+    --theme: rgb(247, 247, 245);
+    --entry: rgb(255, 255, 255);
+    --primary: rgb(24, 29, 22);
+    --secondary: rgba(24, 29, 22, 0.6);
+    --tertiary: rgba(24, 29, 22, 0.16);
+    --border: rgba(24, 29, 22, 0.1);
+    --content: rgba(24, 29, 22, 0.78);
+    --rule: rgba(24, 29, 22, 0.12);
+}
+
+.dark {
+    --theme: rgb(18, 20, 19);
+    --entry: rgb(27, 30, 28);
+    --primary: rgb(245, 245, 244);
+    --secondary: rgba(245, 245, 244, 0.55);
+    --tertiary: rgba(245, 245, 244, 0.16);
+    --border: rgba(245, 245, 244, 0.1);
+    --content: rgba(245, 245, 244, 0.74);
+    --rule: rgba(245, 245, 244, 0.12);
+}
+
+/* The header stays at the top, see-through with a blur, a hairline under it. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--theme) 82%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: 0 0.5px 0 var(--rule);
+}
+
+html {
+    scroll-padding-top: 76px;
+}
+
+/* Headings: lighter weight, tighter letters, full-strength color. */
+.post-title,
+.post-content h2,
+.post-content h3,
+.first-entry .entry-header h1,
+.page-header h1 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+}
+
+.dark .post-title,
+.dark .post-content h2,
+.dark .post-content h3 {
+    color: var(--primary);
+}
+
+.post-content strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Links: a thin underline set a little below the text; a small arrow after
+   links that leave the site. */
+.post-content a {
+    box-shadow: none;
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--tertiary);
+    transition: text-decoration-color 0.15s;
+}
+
+.post-content a:hover {
+    text-decoration-color: currentColor;
+}
+
+.post-content a[href^="http"]:not([href*="holtonma.github.io"])::after {
+    /* A word joiner first, so the arrow never wraps onto a line of its own. */
+    content: "\2060\2197";
+    display: inline-block;
+    margin-inline-start: 0.12em;
+    font-size: 0.72em;
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.post-content a:has(img)::after {
+    content: none !important;
+}
+
+/* Tables: a rounded box with hairline rows, no grid and no stripes. On a
+   phone the box scrolls sideways instead of squeezing words one per line. */
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) {
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 16px;
+    vertical-align: top;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tr:last-child td {
+    border-bottom: 0;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th,
+.dark .post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th {
+    background: none;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody tr:nth-child(even),
+.dark .post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody tr:nth-child(even) {
+    background: none;
+}
+
+@media screen and (max-width: 600px) {
+    /* The header is two rows on a phone. */
+    html {
+        scroll-padding-top: 104px;
+    }
+
+    .post-content table:not(.highlighttable, .highlight table, .gist .highlight) th,
+    .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+        padding: 10px 12px;
+        min-width: 8.5em;
+    }
+}
