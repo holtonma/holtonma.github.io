@@ -92,41 +92,68 @@ html {
     content: none !important;
 }
 
-/* Tables: a rounded box with hairline rows, no grid and no stripes. On a
-   phone the box scrolls sideways instead of squeezing words one per line. */
-.post-content table:not(.highlighttable, .highlight table, .gist .highlight) {
-    width: fit-content;
-    max-width: 100%;
-    overflow-x: auto;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.9em;
-    line-height: 1.5;
+/* Tables, as the Rex docs do them: a card a shade lighter than the page, with a
+   gradient edge (darker at the bottom in light mode, brighter at the top in
+   dark), very faint lines between rows, a plain gray header, and no grid or
+   stripes. A wide table slides sideways inside its card. */
+:root {
+    --surface: rgb(255, 255, 255);
+    --edge-top: rgba(24, 29, 22, 0.04);
+    --edge-bottom: rgba(24, 29, 22, 0.13);
+    --row-rule: rgba(24, 29, 22, 0.065);
 }
 
-.post-content table:not(.highlighttable, .highlight table, .gist .highlight) th,
-.post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+.dark {
+    --surface: rgb(25, 28, 23);
+    --edge-top: rgba(245, 245, 244, 0.18);
+    --edge-bottom: rgba(245, 245, 244, 0.06);
+    --row-rule: rgba(245, 245, 244, 0.07);
+}
+
+.post-content .table-panel {
+    margin: 1.5em 0;
+    overflow-x: auto;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(to bottom, var(--edge-top), var(--edge-bottom)) border-box;
+}
+
+.post-content .table-panel.table-panel table {
+    display: table;
+    width: 100%;
+    max-width: none;
+    margin: 0;
     border: 0;
-    border-bottom: 1px solid var(--rule);
-    padding: 12px 16px;
+    border-radius: 0;
+    background: none;
+    border-collapse: collapse;
+    font-size: 0.93em;
+    line-height: 1.45;
+}
+
+.post-content .table-panel.table-panel table th,
+.post-content .table-panel.table-panel table td {
+    border: 0;
+    padding: 0.6em 0.95em;
     vertical-align: top;
 }
 
-.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tr:last-child td {
-    border-bottom: 0;
+.post-content .table-panel.table-panel table tbody tr + tr td,
+.post-content .table-panel.table-panel table thead + tbody tr:first-child td {
+    border-top: 1px solid var(--row-rule);
 }
 
-.post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th,
-.dark .post-content table:not(.highlighttable, .highlight table, .gist .highlight) thead th {
+.post-content .table-panel.table-panel table th,
+.dark .post-content .table-panel.table-panel table thead th {
     background: none;
     color: var(--secondary);
-    font-weight: 500;
+    font-weight: inherit;
 }
 
-.post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody tr:nth-child(even),
-.dark .post-content table:not(.highlighttable, .highlight table, .gist .highlight) tbody tr:nth-child(even) {
+.post-content .table-panel.table-panel table tbody tr:nth-child(even),
+.dark .post-content .table-panel.table-panel table tbody tr:nth-child(even) {
     background: none;
 }
 
@@ -136,9 +163,14 @@ html {
         scroll-padding-top: 104px;
     }
 
-    .post-content table:not(.highlighttable, .highlight table, .gist .highlight) th,
-    .post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
-        padding: 10px 12px;
-        min-width: 8.5em;
+    /* Only tables with four or more columns get a minimum column width (and
+       so slide sideways); narrower ones fit the screen, as on Rex. */
+    .post-content .table-panel.table-panel table:has(tr > :nth-child(4)) :is(th, td) {
+        min-width: 8em;
     }
+}
+
+/* A link in a table cell stays on one line, with its arrow. */
+.post-content .table-panel.table-panel table td a {
+    white-space: nowrap;
 }
