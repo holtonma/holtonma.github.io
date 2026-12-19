@@ -8,7 +8,14 @@ TocOpen: false
 date: 2026-12-19T09:10:00-05:00
 author: "Mark Holton"
 draft: false
+cover:
+    image: "/images/hopper-update-december-19-hero.jpg"
+    alt: "A dark factory at night. In the middle, a large metal hopper, cut open, is full of glowing grain and paper cards. A small robot in a hard hat and headlamp uses a tool to free a card stuck in the chute, and grain pours into a rail car with a green check. Two more cars with green checks wait behind a steam engine, which is leaving through an archway toward fields at sunrise. In the background, a foreman in glasses and an orange safety vest checks a clipboard beside two terminal windows joined by a glass tube: one shows a robot drafting a blueprint, the other a robot in goggles giving a thumbs up."
+    caption: "It all shipped by morning, after a few cards needed a nudge."
 ---
+
+![A dark factory at night. In the middle, a large metal hopper, cut open, is full of glowing grain and paper cards. A small robot in a hard hat and headlamp uses a tool to free a card stuck in the chute, and grain pours into a rail car with a green check. Two more cars with green checks wait behind a steam engine, which is leaving through an archway toward fields at sunrise. In the background, a foreman in glasses and an orange safety vest checks a clipboard beside two terminal windows joined by a glass tube: one shows a robot drafting a blueprint, the other a robot in goggles giving a thumbs up.](/images/hopper-update-december-19-hero.jpg)
+*It all shipped by morning, after a few cards needed a nudge.*
 
 [Hopper](https://github.com/holtonma/hopper) is a queue of GitHub issues that feeds my coding agents. It also runs release trains: pull requests that carry finished work to production together. Three changes shipped on December 19. This post covers what they do, what they don't do yet, and what went wrong on the way.
 
