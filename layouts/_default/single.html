@@ -1,6 +1,9 @@
-{{- /* PaperMod's single.html, plus the Share menu under the title and its script. */ -}}
+{{- /* PaperMod's single.html, plus the Share menu and its script. */ -}}
 {{- define "main" }}
 
+{{- /* The Share menu goes on the post's opening image, or under the title when there's none. */ -}}
+{{- $share := and site.Params.ShowShareButtons (ne .Params.disableShare true) }}
+{{- $onImage := gt (len (findRE `^\s*<p><img [^>]*src="[^"#]+"` .Content 1)) 0 }}
 <article class="post-single">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
@@ -28,7 +31,7 @@
       {{- partial "post_canonical.html" . -}}
     </div>
     {{- end }}
-    {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
+    {{- if and $share (not $onImage) }}
     {{ partial "share_menu.html" . }}
     {{- end }}
   </header>
@@ -39,6 +42,9 @@
   {{- end }}
 
   {{- if .Content }}
+  {{- if and $share $onImage }}
+  <div class="share-on-image">{{ partial "share_menu.html" . }}</div>
+  {{- end }}
   <div class="post-content">
     {{- if not (.Param "disableAnchoredHeadings") }}
     {{- partial "anchored_headings.html" .Content -}}

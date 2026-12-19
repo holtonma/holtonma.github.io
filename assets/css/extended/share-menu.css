@@ -1,4 +1,4 @@
-/* The Share menu under a post's title (layouts/partials/share_menu.html). Its surface colors
+/* The Share menu on a post (layouts/partials/share_menu.html). Its surface colors
    come from z-polish.css. */
 .share-menu {
     position: relative;
@@ -71,6 +71,30 @@
 
 .share-menu [data-method="bluesky"] svg {
     color: #0085ff;
+}
+
+/* On the post's opening image, in its top-right corner. The wrapper takes no height, so the
+   image stays where it was. */
+.share-on-image {
+    position: relative;
+    z-index: 5;
+    height: 0;
+}
+
+.share-on-image .share-menu {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    margin: 0;
+}
+
+.share-on-image .share-menu-button {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.share-on-image .share-menu-list {
+    right: 0;
+    left: auto;
 }
 
 @media print {
