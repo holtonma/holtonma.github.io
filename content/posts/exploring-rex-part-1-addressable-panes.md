@@ -18,9 +18,7 @@ factoryh_piece: "416c6f73-fcae-4561-86de-7347e1ac2832"
 ![Two terminal panes in a factory: in one, a robot in a hard hat drafts a blueprint; in the other, a robot in goggles holds a green check stamp and gives a thumbs up. A locked folder passes between them through a tube, while a person at a nearby desk drinks coffee.](/images/exploring-rex-part-1-addressable-panes-hero.jpg)
 *Automated adversarial review across Rex's addressable panes: Claude drafts, Codex audits via verified files, and I get my coffee back.*
 
-> **Update, December 2026:** This loop grew into two public tools. [rex-pair](https://github.com/holtonma/rex-pair) has a second agent review every plan and every diff, and [Hopper](https://github.com/holtonma/hopper) feeds the agents work and ships what they finish. See [what a month of that produced](/posts/what-i-shipped-last-month/) and [the latest on Hopper](/posts/hopper-update-december-19/).
-
-I have been exploring Rex, a new GPU-accelerated terminal and persistent multiplexer from Mitchell Hashimoto's company, Superlogical, built on libghostty. Superlogical puts it this way:
+I have been exploring Rex, a new GPU-accelerated terminal and persistent multiplexer from Mitchell Hashimoto's company, Superlogical, built on libghostty.[^update] Superlogical puts it this way:
 
 > "Rex is a drop-in replacement for whichever terminal you use today and you will feel an instant upgrade in user experience, quality, and capabilities such as persistent sessions, performant and responsive remote connections, program activity status, and more. Plus, it's simply beautiful."
 
@@ -323,3 +321,5 @@ I'm Mark. I build local-first tools and write about systems architecture at [Nor
 - [Terminal Trove: Rex by Superlogical](https://terminaltrove.com/terminals/rex-terminal/): cited for Rex's client/server split (Go server and CLI, Swift macOS app, Zig `libghostty` terminal engine) and persistent multiplexer sessions. 
 
 - [Claude Code Hooks Documentation](https://code.claude.com/docs/en/hooks)
+
+[^update]: **Update, December 2026:** The review loop in this post grew into two public tools. [rex-pair](https://github.com/holtonma/rex-pair) has a second agent review every plan and every diff, and [Hopper](https://github.com/holtonma/hopper) feeds the agents work and ships what they finish. See [what a month of that produced](/posts/what-i-shipped-last-month/) and [the latest on Hopper](/posts/hopper-update-december-19/).
