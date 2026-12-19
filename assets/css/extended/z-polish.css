@@ -174,3 +174,22 @@ html {
 .post-content .table-panel.table-panel table td a {
     white-space: nowrap;
 }
+
+/* On a phone, a table that fits the screen (up to three columns) lets its links
+   wrap, so a long one can't squeeze the other columns. Two columns share the
+   width evenly. */
+@media screen and (max-width: 600px) {
+    .post-content .table-panel.table-panel table:not(:has(tr > :nth-child(4))) td a {
+        white-space: normal;
+    }
+
+    /* The arrow takes no width here, so it stays beside the last word. */
+    .post-content .table-panel.table-panel table:not(:has(tr > :nth-child(4))) td a::after {
+        margin-inline-end: -1.2em;
+    }
+
+    .post-content .table-panel.table-panel table:not(:has(tr > :nth-child(3))) {
+        table-layout: fixed;
+        overflow-wrap: break-word;
+    }
+}
