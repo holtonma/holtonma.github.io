@@ -1,4 +1,5 @@
-{{- /* PaperMod's header.html, with the author's photo before the name (partials/avatar.html). */ -}}
+{{- /* PaperMod's header.html, with the author's photo before the name (partials/avatar.html)
+       and an RSS button after the menu (assets/css/extended/menu-rss.css). */ -}}
 {{- /* theme-toggle is enabled */}}
 {{- if (not site.Params.disableThemeToggle) }}
 {{- /* theme is light */}}
@@ -146,6 +147,18 @@
                 </a>
             </li>
             {{- end }}
+            {{- with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}
+            <li class="menu-rss">
+                <a href="{{ .RelPermalink }}" title="Follow by RSS" aria-label="Follow by RSS">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 11a9 9 0 0 1 9 9"></path>
+                        <path d="M4 4a16 16 0 0 1 16 16"></path>
+                        <circle cx="5" cy="19" r="1"></circle>
+                    </svg>
+                </a>
+            </li>
+            {{- end }}{{ end }}
         </ul>
     </nav>
 </header>

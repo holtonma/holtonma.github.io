@@ -135,7 +135,7 @@
     }
 }
 
-/* ---------- the Posts page's RSS button, on the featured picture ---------- */
+/* ---------- the Posts heading, hidden when the featured picture leads ---------- */
 .page-header.on-hero {
     position: absolute;
     width: 1px;
@@ -144,46 +144,4 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-}
-
-.hero-rss {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 2;                                           /* above the card's own link */
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 16px;
-    border-radius: 10px;
-    background: #f97316;
-    color: #1c1207;                                       /* white is too faint on this orange */
-    font-size: 26px;
-    font-weight: 650;
-    line-height: 1.3;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-
-.hero-rss svg {
-    width: 24px;
-    height: 24px;
-}
-
-.hero-rss:hover,
-.hero-rss:focus-visible {
-    background: #fb8b3c;
-}
-
-@media (max-width: 600px) {
-    .hero-rss {
-        top: 12px;
-        right: 12px;
-        padding: 7px 13px;
-        font-size: 20px;
-    }
-
-    .hero-rss svg {
-        width: 20px;
-        height: 20px;
-    }
 }
