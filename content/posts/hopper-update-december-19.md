@@ -33,10 +33,13 @@ A train with one pull request on it often contains exactly the code that pull re
 
 Now it compares the two. If the train has one car, the files are identical, and the car was built on the current main branch, Hopper can reuse the results. It records what it skipped and why. The reviews, the deploy and the checks after the deploy all still run.
 
-You can see it with `hopper events`. This is the format, with made-up names and times:
+You can see it with `hopper events`. This is the format, with made-up names and times, wrapped to fit (it's one line in the log):
 
 ```text
-14:02:11Z  reused  you/app  you/app#41  train 20261220-1 skipped its tests; reused the car's checks: same tree as you/app#40 at 1a2b3c4
+14:02:11Z  reused  you/app  you/app#41
+  train 20261220-1 skipped its tests;
+  reused the car's checks:
+  same tree as you/app#40 at 1a2b3c4
 ```
 
 The train's report gets a matching "Not tested again" line.
