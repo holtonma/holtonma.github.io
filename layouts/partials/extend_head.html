@@ -1,3 +1,7 @@
+{{- /* Posts and other single pages point feed readers to the Posts feed. List pages already link their own. */ -}}
+{{- if .IsPage }}{{ with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- end }}{{ end }}{{ end }}
 {{- if hugo.IsProduction }}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VHWR9KEC4"></script>
