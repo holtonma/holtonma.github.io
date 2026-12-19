@@ -38,9 +38,15 @@ A train with one pull request on it often contains exactly the code that pull re
 13:33:09Z  stop     train 20261219-2 at merge
 13:34:04Z  shipped  train 20261219-2 shipped d15414c: holtonma/hopper#333
 ```
-*The train's files were identical to the pull request's, which had already passed every check. Hopper still spent about 6 minutes on its own tests and 20 minutes waiting for GitHub's: 26 minutes of a 30-minute train. Trimmed from `hopper events`; times are UTC.*
+*The train's files were identical to the pull request's, which had already passed every check. Hopper still spent about 6 minutes on its own tests and 20 minutes waiting for GitHub's: 26 minutes of a 30-minute train. Trimmed from `hopper events` (times are UTC).*
 
-That's the reason for this change. Hopper now compares the two. If the train has one car, the files are identical, and the car was built on the current main branch, Hopper can reuse the results. It records what it skipped and why. The reviews, the deploy and the checks after the deploy all still run.
+That's the reason for this change. Hopper now checks whether the train is really just that one pull request. It can reuse the earlier test results when all three of these are true:
+
+- The train carries only one pull request.
+- The train's files exactly match that pull request's files.
+- The pull request was already up to date with main when it was tested.
+
+It records what it skipped and why. The reviews, the deploy and the checks after the deploy all still run.
 
 When it reuses them, `hopper events` says so. This is the format, with made-up names and times, wrapped to fit (it's one line in the log):
 
@@ -55,24 +61,41 @@ The train's report gets a matching "Not tested again" line.
 
 ### Skipped checks can count as passing
 
-Some jobs only matter for some changes. A phone app build doesn't need to run when no app files changed. But Hopper required every listed check to run and pass, so a job that skipped itself kept the work off the train.
+Some jobs only matter for some changes. A phone app build doesn't need to run when no app files changed, and often those test runs are the longest. Hopper dutifully required every listed check to run and pass, so a job that skipped itself kept the work off the train.
 
 A repo can now list those checks under `ci.optional_when_skipped`. A listed check that skips itself counts as passing. One that failed, was cancelled or never started still blocks.
 
+![A railroad track at night. A yellow rail car full of grain, marked with a green check, has passed through two small lit archways that each show a green check. It rolls straight past a side track leading to a dark phone factory, where a chain hangs across the entrance and a robot in a hard hat sleeps in a chair. A second robot at the track switch waves the car on toward an archway glowing with sunrise.](/images/hopper-update-skipped-checks.jpg)
+*No app files changed, so the phone build sleeps and the car rolls on.*
+
 ### Review follow-ups
 
-The most useful of the five: Hopper searches database migrations for forbidden words, and it now does that for file names with spaces, quotes or accented characters too.
+The most useful of the five closes a gap in a safety check.
 
-## What it doesn't speed up yet
+Database migrations are often routine, but they change the schema, so they need some care. Dropping a column loses data that rolling back a deploy won't restore, and renaming one can break the running app. So each repo gives Hopper a list of risky words, such as `drop` and `remove_column`. If a new migration contains one, no train will carry it. It waits for me to review and merge it myself.
 
-Reusing checks saves nothing in Hopper's own repo today, for two reasons:
+Also, a review found a gap in how that check handled file names. If a migration's name had a space, a quote or an accented character, as in `2_café.rb`, Hopper never searched it and didn't say so. A risky one could have ridden a train to production. None of my migrations has a name like that, so it never happened here. Hopper now searches those files too.
 
-- **GitHub requires checks on main there.** It counts them per commit, and a train ends in a new commit, so GitHub wants them run again. Getting around that would mean bypassing a protection I want to keep.
-- **Skipping the train's own tests is opt-in.** A repo first has to list its setup steps separately from its tests. Hopper's repo hasn't done that yet.
+## Where it saves time, and where it doesn't yet
+
+The idea pays off wherever I can use it: don't run the same checks twice on identical code.
+
+**It already works in my app's deploys.** The app's own deploy script now does the same comparison. It used to run every check again after a merge. Now, if the release pull request was tested on exactly the same files, those results count. Across the 45 train deploys before the change, the median was 16 minutes. The first one after it took 4.
+
+![Cartoon bar chart titled Time to deploy one train. Before: 16 minutes, the median of 45 deploys. After: 4 minutes, the first deploy. The bars are filled with grain and stand on a railroad track, and a robot in a hard hat waves beside the shorter one.](/images/hopper-update-deploy-before-after.jpg)
+*Same app, same checks. The difference is not running them twice.*
+
+That compounds. My app shipped 58 trains in nine days. Saving about 12 minutes on each would have come to more than 11 hours of waiting on checks that had already passed. The wait was also growing with the test suite, from about 10 minutes to 18 in a week. Now finished work reaches production sooner, and my runners are free for the next pull request instead of testing the same code again.
+
+![Cartoon bar chart titled The wait kept growing, showing typical minutes per deploy by day. December 12: 10. December 13: 14. December 14: 16. December 15: 16.5. December 16: 17. December 17: 18. After the change, December 19: 4, from one deploy.](/images/hopper-update-deploy-by-day.jpg)
+*Median minutes per train deploy, by day. No trains deployed on December 18.*
+
+**Hopper's own trains don't save anything yet,** in either repo, for two reasons:
+
+- **GitHub requires checks on main.** It counts them per commit, and a train ends in a new commit, so GitHub wants them run again, even when the code is identical. Getting around that would mean bypassing a protection I want to keep.
+- **Skipping the train's own tests is opt-in.** A repo first has to list its setup steps separately from its tests. Neither of mine does that yet.
 
 That's why the train in the log above still tested everything twice, even though it ran after the change shipped.
-
-So these two changes make faster trains possible. I don't have a measured saving to report yet.
 
 ## What happened overnight
 
