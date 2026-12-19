@@ -9,27 +9,18 @@ cover:
     alt: "A green robot works at a computer in a sunlit control room, beside a glowing data pipeline diagram and a window onto green hills, a playful stand-in for software architect Mark Holton at work on distributed systems and data pipeline architecture."
 ---
 
-I'm a hands-on Software Architect with over two decades of experience building resilient, scalable systems.
+I'm a software architect who builds with AI agents and writes about what works and what breaks.
 
-I spent over a decade at [Salesforce](https://salesforce.com) building [distributed systems and large-scale data platforms](https://engineering.salesforce.com/building-a-fault-tolerant-data-pipeline-for-chatbots-47d74bc31f5b/). In 2025, I was a [Lead Architect](https://www.businesswire.com/news/home/20250715808589/en/ShiftUp-Assembles-World-Class-Technical-Leadership-Team-with-Three-Strategic-Hires-from-Salesforce) at [ShiftUpAI.com](https://shiftupai.com), where I architected data pipelines for Go-To-Market Sales Intelligence.
+By day, I'm a Principal Consultant at [Improving](https://www.improving.com/), where I help teams design and build software. Before that, I was a [Lead Architect at ShiftUp](https://www.businesswire.com/news/home/20250715808589/en/ShiftUp-Assembles-World-Class-Technical-Leadership-Team-with-Three-Strategic-Hires-from-Salesforce), and I spent over a decade at Salesforce building large-scale distributed systems, including [chatbot data pipelines](https://engineering.salesforce.com/building-a-fault-tolerant-data-pipeline-for-chatbots-47d74bc31f5b/) and [event pipelines](https://engineering.salesforce.com/building-a-scalable-event-pipeline-with-heroku-and-salesforce-2549cb20ce06/). Earlier, I worked at other large enterprises and was an early engineer at two startups.
 
-As of August 31, 2026, I've joined [Improving](https://www.improving.com/) as a Principal Consultant. If you need consulting help, [contact Improving](https://www.improving.com/).
+I've seen how a lot of engineering teams work, and culture shapes what they ship as much as technology does. You can't shortcut scar tissue.
 
-In my spare time, I'm constantly experimenting with software, such as [**KEEP Terminal**](https://getkeep.app/) — a sovereign, desktop portfolio management system focused on structure, memory, and judgment in long-term investing — as a way to explore and learn the latest tools and techniques.
+Off the clock, I push on how much AI agents can really do. Here's what I'm building:
 
-Here I share what I'm learning about modern architectures, AI integration patterns, and navigating the next phase of a software engineering career.
-
----
-
-## What I Do
-
-I spend my days designing and building:
-
-- **Data Pipelines & Platforms** - Scalable systems that turn raw data into actionable insights
-- **Distributed Systems** - Backend architectures that handle complexity gracefully
-- **Agent-Driven Solutions** - AI-integrated systems that enhance human capabilities
-- **Resilient Architectures** - Systems that fail gracefully and recover quickly
-- **Local-First Desktop Applications** - Sovereign software designed for durability
+- **[Hopper](https://github.com/holtonma/hopper)**: a queue that feeds my coding agents and ships their finished work. ([Latest update](/posts/hopper-update-december-19/))
+- **[rex-pair](https://github.com/holtonma/rex-pair)**: has a second AI review every plan and every change. ([How it started](/posts/exploring-rex-part-1-addressable-panes/))
+- **[EyeOnMajors](https://eyeonmajors.com)**: free fantasy golf for the four majors.
+- **[KEEP](https://getkeep.app/)**: a desktop app that helps long-term investors remember why they own what they own.
 
 ---
 
@@ -46,7 +37,7 @@ I've written about data platform engineering and fault-tolerant system design:
 
 ## Connect With Me
 
-I share insights about software architecture, career transitions, and lessons learned from the trenches of engineering.
+I write about building with AI agents, software architecture, and lessons learned the hard way.
 
 <style>
 .connect-links {
@@ -98,6 +89,11 @@ I share insights about software architecture, career transitions, and lessons le
     <span>github.com/holtonma</span>
   </a>
 
+  <a href="/posts/index.xml" class="social-link">
+    <svg viewBox="0 0 24 24" height="30" width="30" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#f97316"/><g fill="none" stroke="#1c1207" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5) scale(0.58)"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></g></svg>
+    <span>Follow by RSS</span>
+  </a>
+
   <a href="https://norafoundry.dev" class="social-link">
     <img src="/images/nora-logo-flame.png" height="30" width="30" alt="NoraFoundry logo">
     <span>NoraFoundry.dev</span>
@@ -108,7 +104,3 @@ I share insights about software architecture, career transitions, and lessons le
     <span>KEEP</span>
   </a>
 </div>
-
----
-
-*This blog is where I document my journey through the evolving landscape of software engineering, data platforms, and the art of building systems that matter.*
