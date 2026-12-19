@@ -4,12 +4,29 @@
 {{- partial "index_profile.html" . }}
 {{- else }} {{/* if not profileMode */}}
 
+{{- $pages := union .RegularPages .Sections }}
+
+{{- if .IsHome }}
+{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
+{{- end }}
+
+{{- $paginator := .Paginate $pages }}
+
+{{- /* Site override: when a section (Posts) opens with the hero card, the picture starts right under
+     the nav, and the heading stays only for screen readers and search. */}}
+{{- $onHero := false }}
+{{- if and .IsSection (eq $paginator.PageNumber 1) }}
+{{- range first 1 $paginator.Pages }}{{ with .Params.cover.image }}{{ $onHero = true }}{{ end }}{{ end }}
+{{- end }}
+
 {{- if not .IsHome | and .Title }}
-<header class="page-header">
+<header class="page-header{{ if $onHero }} on-hero{{ end }}">
   {{- /* Site override: no "Home" breadcrumb above list titles (Posts, Tags...). */}}
   <h1>
     {{ .Title }}
-    {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
+    {{- /* Site override: tags only; the site header has the Posts feed. */}}
+    {{- if and (eq .Kind `term`) (.Param "ShowRssButtonInSectionTermList") }}
     {{- with .OutputFormats.Get "rss" }}
     <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -37,15 +54,6 @@
   {{- else }}{{ .Content }}{{ end }}
 </div>
 {{- end }}
-
-{{- $pages := union .RegularPages .Sections }}
-
-{{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
-{{- end }}
-
-{{- $paginator := .Paginate $pages }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}

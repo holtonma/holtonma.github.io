@@ -1,0 +1,44 @@
+/* The orange RSS button at the end of the site menu (layouts/partials/header.html). The link keeps
+   the header's full height, so it's easy to tap; only the square is orange. */
+#menu .menu-rss a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.menu-rss svg {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+    border-radius: 7px;
+    background: #f97316;
+    color: #1c1207;
+}
+
+.menu-rss a:hover svg,
+.menu-rss a:focus-visible svg {
+    background: #fb8b3c;
+}
+
+/* Phones: at the right end of the first row, beside the name. The menu itself isn't positioned, so
+   its sideways scrolling doesn't cut the button off. Not up to 600px like the other phone styles:
+   from about 535px the menu fits on the first row, and the button would cover it. */
+@media screen and (max-width: 520px) {
+    .nav {
+        position: relative;
+    }
+
+    #menu li.menu-rss {
+        position: absolute;
+        top: 6px;
+        right: var(--gap);
+        height: 44px;
+        margin: 0;
+    }
+
+    #menu .menu-rss a {
+        min-width: 44px;
+        justify-content: flex-end;
+    }
+}
