@@ -19,6 +19,8 @@ cover:
 
 [Hopper](https://github.com/holtonma/hopper) is a queue of GitHub issues that feeds my coding agents. It also runs release trains: pull requests that carry finished work to production together. Three changes shipped on December 19. This post covers what they do, what they don't do yet, and what went wrong on the way.
 
+> **New to Hopper?** Start with [the diagram of the whole loop](/posts/what-i-shipped-last-month/#the-loop-that-made-it-possible), from an idea to production. In short: a *car* is one finished pull request, and a *train* carries one or more of them.
+
 ## What shipped
 
 | Change | What it does |
