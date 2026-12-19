@@ -4,12 +4,30 @@
 {{- partial "index_profile.html" . }}
 {{- else }} {{/* if not profileMode */}}
 
+{{- $pages := union .RegularPages .Sections }}
+
+{{- if .IsHome }}
+{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
+{{- end }}
+
+{{- $paginator := .Paginate $pages }}
+
+{{- /* Site override: when the Posts page opens with the hero card, its title is an orange RSS
+     button on the picture, and the heading stays for screen readers and search. */}}
+{{- $rss := "" }}
+{{- if and .IsSection (.Param "ShowRssButtonInSectionTermList") (eq $paginator.PageNumber 1) }}
+{{- range first 1 $paginator.Pages }}{{ if .Params.cover.image }}
+{{- with $.OutputFormats.Get "rss" }}{{ $rss = .RelPermalink }}{{ end }}
+{{- end }}{{ end }}
+{{- end }}
+
 {{- if not .IsHome | and .Title }}
-<header class="page-header">
+<header class="page-header{{ if $rss }} on-hero{{ end }}">
   {{- /* Site override: no "Home" breadcrumb above list titles (Posts, Tags...). */}}
   <h1>
     {{ .Title }}
-    {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
+    {{- if and (not $rss) (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
     {{- with .OutputFormats.Get "rss" }}
     <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -37,15 +55,6 @@
   {{- else }}{{ .Content }}{{ end }}
 </div>
 {{- end }}
-
-{{- $pages := union .RegularPages .Sections }}
-
-{{- if .IsHome }}
-{{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections }}
-{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
-{{- end }}
-
-{{- $paginator := .Paginate $pages }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
@@ -126,6 +135,17 @@
   {{- end }}
   </div>
   <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  {{- if and $featured $rss }}
+  <a class="hero-rss" href="{{ $rss }}" title="Follow by RSS" aria-label="{{ $.Title }}: follow by RSS">
+    {{ $.Title }}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 11a9 9 0 0 1 9 9" />
+      <path d="M4 4a16 16 0 0 1 16 16" />
+      <circle cx="5" cy="19" r="1" />
+    </svg>
+  </a>
+  {{- end }}
 </article>
 {{- end }}
 
