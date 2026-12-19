@@ -18,6 +18,8 @@ factoryh_piece: "416c6f73-fcae-4561-86de-7347e1ac2832"
 ![Two terminal panes in a factory: in one, a robot in a hard hat drafts a blueprint; in the other, a robot in goggles holds a green check stamp and gives a thumbs up. A locked folder passes between them through a tube, while a person at a nearby desk drinks coffee.](/images/exploring-rex-part-1-addressable-panes-hero.jpg)
 *Automated adversarial review across Rex's addressable panes: Claude drafts, Codex audits via verified files, and I get my coffee back.*
 
+> **Update, December 2026:** This loop grew into two public tools. [rex-pair](https://github.com/holtonma/rex-pair) has a second agent review every plan and every diff, and [Hopper](https://github.com/holtonma/hopper) feeds the agents work and ships what they finish. See [what a month of that produced](/posts/what-i-shipped-last-month/) and [the latest on Hopper](/posts/hopper-update-december-19/).
+
 I have been exploring Rex, a new GPU-accelerated terminal and persistent multiplexer from Mitchell Hashimoto's company, Superlogical, built on libghostty. Superlogical puts it this way:
 
 > "Rex is a drop-in replacement for whichever terminal you use today and you will feel an instant upgrade in user experience, quality, and capabilities such as persistent sessions, performant and responsive remote connections, program activity status, and more. Plus, it's simply beautiful."
@@ -29,8 +31,6 @@ When exploring Rex, one lightbulb went on in my head that I could retire being a
 Rex is the terminal that let me hand the "human clipboard" job back to the agents, and the first time I did, I learned that an agent reading another agent's screen makes a bad clipboard too. The fix was to pass a file, not a screen, and to let a hook decide when a plan is allowed to reach me.
 
 On the first pass, I did the clipboard job by hand between two panes. Then I handed it to Claude, which read Codex’s screen with `rex capture`. Here’s where I ended up: Codex writes its review to a file Claude can read, and a hook checks that a `SHIP` verdict still matches the exact plan I’m about to approve.
-
-*Update, December 2026: see how this loop turned out a month later in [What I Shipped Last Month](/posts/what-i-shipped-last-month/).*
 
 Before I share what I did, their [public testing beta](https://www.superlogical.com/updates/public-testing-beginning) is here, and this is the first post on Rex features I find useful. Part 1 is: an adversarial review between Claude Code's plan and Codex, running side by side in a repo I am working in.
 
@@ -300,7 +300,7 @@ Pairing Rex's terminal primitives with a single-file orchestrator (`codex-review
 
 ## What came next
 
-I put these ideas to work in [What I Shipped Last Month](/posts/what-i-shipped-last-month/). For more posts like this, [subscribe by RSS](/index.xml) or browse [all posts](/posts/).
+I put these ideas to work in [What I Shipped Last Month](/posts/what-i-shipped-last-month/), and the [December 19 Hopper update](/posts/hopper-update-december-19/) covers what came after that. For more posts like this, [subscribe by RSS](/index.xml) or browse [all posts](/posts/).
 
 I'm Mark. I build local-first tools and write about systems architecture at [Nora Foundry](https://norafoundry.dev).
 
