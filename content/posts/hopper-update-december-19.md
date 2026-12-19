@@ -29,11 +29,20 @@ cover:
 
 ### One-car trains can reuse checks
 
-A train with one pull request on it often contains exactly the code that pull request already tested. Hopper tested it again anyway.
+A train with one pull request on it often contains exactly the code that pull request already tested. Hopper tested it again anyway. Here's what that costs, from a real [one-car train](https://github.com/holtonma/hopper/pull/337) this morning:
 
-Now it compares the two. If the train has one car, the files are identical, and the car was built on the current main branch, Hopper can reuse the results. It records what it skipped and why. The reviews, the deploy and the checks after the deploy all still run.
+```text
+13:04:18Z  busy     train 20261219-2: testing holtonma/hopper#333
+13:10:53Z  busy     train 20261219-2: assembling
+13:13:12Z  stop     train 20261219-2 at ci
+13:33:09Z  stop     train 20261219-2 at merge
+13:34:04Z  shipped  train 20261219-2 shipped d15414c: holtonma/hopper#333
+```
+*The train's files were identical to the pull request's, which had already passed every check. Hopper still spent about 6 minutes on its own tests and 20 minutes waiting for GitHub's: 26 minutes of a 30-minute train. Trimmed from `hopper events`; times are UTC.*
 
-You can see it with `hopper events`. This is the format, with made-up names and times, wrapped to fit (it's one line in the log):
+That's the reason for this change. Hopper now compares the two. If the train has one car, the files are identical, and the car was built on the current main branch, Hopper can reuse the results. It records what it skipped and why. The reviews, the deploy and the checks after the deploy all still run.
+
+When it reuses them, `hopper events` says so. This is the format, with made-up names and times, wrapped to fit (it's one line in the log):
 
 ```text
 14:02:11Z  reused  you/app  you/app#41
@@ -61,17 +70,7 @@ Reusing checks saves nothing in Hopper's own repo today, for two reasons:
 - **GitHub requires checks on main there.** It counts them per commit, and a train ends in a new commit, so GitHub wants them run again. Getting around that would mean bypassing a protection I want to keep.
 - **Skipping the train's own tests is opt-in.** A repo first has to list its setup steps separately from its tests. Hopper's repo hasn't done that yet.
 
-Here's what testing twice costs. This is the real log of the [one-car train](https://github.com/holtonma/hopper/pull/337) that shipped this morning, trimmed to the lines that matter. The times are UTC:
-
-```text
-13:04:18Z  busy     train 20261219-2: testing holtonma/hopper#333
-13:10:53Z  busy     train 20261219-2: assembling
-13:13:12Z  stop     train 20261219-2 at ci
-13:33:09Z  stop     train 20261219-2 at merge
-13:34:04Z  shipped  train 20261219-2 shipped d15414c: holtonma/hopper#333
-```
-
-The train's files were identical to the pull request's, which had already passed every check. Hopper still spent about 6 minutes on its own tests and 20 minutes waiting for GitHub's. Those 26 minutes, out of a 30-minute train, are what reuse is meant to remove.
+That's why the train in the log above still tested everything twice, even though it ran after the change shipped.
 
 So these two changes make faster trains possible. I don't have a measured saving to report yet.
 
