@@ -1,0 +1,80 @@
+/* The Share menu under a post's title (layouts/partials/share_menu.html). Its surface colors
+   come from z-polish.css. */
+.share-menu {
+    position: relative;
+    display: inline-block;
+    margin-top: 14px;
+}
+
+.share-menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.share-menu svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.share-menu-button svg {
+    color: var(--secondary);
+}
+
+.share-menu-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 20;
+    width: 210px;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.share-menu-list[hidden] {
+    display: none;
+}
+
+.share-menu-list > * {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 15px;
+    text-align: start;
+    cursor: pointer;
+}
+
+.share-menu-button:hover,
+.share-menu-list > :hover,
+.share-menu-list > :focus-visible {
+    background: var(--code-bg);
+}
+
+.share-menu [data-method="bluesky"] svg {
+    color: #0085ff;
+}
+
+@media print {
+    .share-menu {
+        display: none;
+    }
+}

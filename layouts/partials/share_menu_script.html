@@ -1,0 +1,66 @@
+{{- /* Opens and closes the Share menu. Keys: Down opens it; Up, Down, Home and End move; Escape closes it. */ -}}
+<script>
+(function () {
+  var root = document.querySelector("[data-share-menu]");
+  if (!root) return;
+  var button = root.querySelector(".share-menu-button");
+  var list = root.querySelector(".share-menu-list");
+  var items = Array.prototype.slice.call(list.querySelectorAll("[role=menuitem]"));
+  var timer;
+
+  function setOpen(open, refocus) {
+    list.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    if (refocus) button.focus();
+  }
+
+  button.addEventListener("click", function () { setOpen(list.hidden); });
+  document.addEventListener("click", function (e) {
+    if (!root.contains(e.target)) setOpen(false);
+  });
+  root.addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !root.contains(e.relatedTarget)) setOpen(false);
+  });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !list.hidden) return setOpen(false, true);
+    if (["ArrowDown", "ArrowUp", "Home", "End"].indexOf(e.key) < 0) return;
+    if (list.hidden && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    setOpen(true);
+    var at = items.indexOf(document.activeElement), last = items.length - 1;
+    items[{
+      ArrowDown: at === last ? 0 : at + 1,
+      ArrowUp: at <= 0 ? last : at - 1,
+      Home: 0,
+      End: last
+    }[e.key]].focus();
+  });
+
+  function count(method) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "share", { method: method, content_type: "post", item_id: location.pathname });
+    }
+  }
+
+  items.forEach(function (item) {
+    item.addEventListener("click", function () {
+      var method = item.dataset.method;
+      if (method !== "copy") {
+        count(method);
+        return setOpen(false);
+      }
+      var label = item.querySelector("span");
+      function say(text) {
+        label.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.textContent = "Copy link"; }, 2000);
+      }
+      if (!navigator.clipboard) return say("Couldn't copy");
+      navigator.clipboard.writeText(root.dataset.url).then(
+        function () { count("copy"); say("Copied!"); },
+        function () { say("Couldn't copy"); }
+      );
+    });
+  });
+})();
+</script>

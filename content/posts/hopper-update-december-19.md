@@ -7,6 +7,7 @@ ShowToc: true
 TocOpen: false
 date: 2026-12-19T09:10:00-05:00
 author: "Mark Holton"
+share_text: "Hopper is a queue of GitHub issues that feeds coding agents. It also runs release trains: pull requests that run CI and carry finished work to production together.\n\nOne app's deploy went from 16 minutes to 4."
 draft: false
 cover:
     image: "/images/hopper-update-december-19-hero.jpg"
