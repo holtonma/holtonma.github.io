@@ -66,3 +66,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow search engines about changed pages. The site is already live by
+  # now, so a problem here shows as a failed job but never blocks a deploy.
+  indexnow:
+    runs-on: ubuntu-latest
+    needs: deploy
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tell IndexNow what changed
+        run: scripts/indexnow.sh
