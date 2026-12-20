@@ -1,0 +1,7 @@
+{{- /* Who writes this blog, for search engines and AI tools. The facts are in hugo.toml, under params.person. */ -}}
+{{- $p := site.Params.person }}
+{{- $person := dict "@type" "Person" "@id" (print site.Home.Permalink "#person") "name" site.Params.author
+    "url" ("about/" | absURL) "jobTitle" $p.jobTitle
+    "worksFor" (dict "@type" "Organization" "name" $p.employer "url" $p.employerURL) "sameAs" $p.profiles }}
+{{- with resources.Get "images/mark-holton.jpg" }}{{ $person = merge $person (dict "image" .Permalink) }}{{ end }}
+{{- return $person }}

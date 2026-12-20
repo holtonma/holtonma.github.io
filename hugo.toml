@@ -30,6 +30,13 @@ hideSummary = false
 showtoc = false
 tocopen = false
 
+# Who writes this blog: hidden data for search engines and AI tools (layouts/partials/templates/schema_person.html)
+[params.person]
+jobTitle = "Principal Consultant"
+employer = "Improving"
+employerURL = "https://www.improving.com/"
+profiles = ["https://github.com/holtonma", "https://www.linkedin.com/in/markholtonsoftware", "https://x.com/markholton"]
+
 [params.assets]
 favicon = "/favicon.ico"
 favicon16x16 = "/favicon-16x16.png"
