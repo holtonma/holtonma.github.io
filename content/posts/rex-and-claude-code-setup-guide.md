@@ -119,8 +119,7 @@ Two things trip people up:
 `rex skill status` tells you what's installed for each agent (`current`, `outdated`,
 `missing` and so on) without changing anything.
 
-<!-- TODO(Mark): add the Rex, Claude Code and macOS versions you ran this walkthrough on,
-     like Part 1's "Tested on" line. -->
+(Commands checked on macOS 26.7 with Rex `1.0.1` and Claude Code `2.1.353`.)
 
 ## Step 3: Ask for things in plain English
 
@@ -368,26 +367,24 @@ Being honest about the limits:
   can script some of this there. Part 1 compares WezTerm's CLI in detail. What I like about
   Rex is how little glue I had to write.
 
-## What else I want to try
+## What I do with this now
 
-Here are the things I want to try next with Rex and Claude, roughly from simplest
-to most ambitious:
+Two bigger ideas started as panes that can talk to each other, and I use both every day
+through [Hopper](https://github.com/holtonma/hopper), my GitHub issue queue:
 
-- **A pane as a sensor.** Claude starts `tail -f` on a log, or a test watcher, in a labeled
-  pane and checks it while it works, instead of rerunning everything itself.
-- **The dev server babysitter.** "Start the server in another tab and tell me when it's
-  ready", then "check the server pane for errors" after each change.
-- **Claude reviewing Claude.** The same idea as Part 1, with a second Claude Code session
-  as the reviewer. Its fresh context is the whole point.
-- **One session per task.** `rex skill setup --session-naming` has agents name their session
-  after the task, so the session list becomes a list of what's in flight.
-- **A conductor.** One pane that hands queued issues to worker panes and reads their status
-  badges. My [Hopper](https://github.com/holtonma/hopper) project now has a conductor that
-  assembles ready pull requests into release trains, and I want to see how far that goes.
-- **Asking a human.** An agent that reaches a decision it shouldn't make alone, and pings me
-  on my phone instead of waiting in a pane I'm not watching.
+- **A conductor.** One Claude session gathers finished pull requests into a release train,
+  has the train reviewed, and ships it once the checks pass. Other sessions do the work on
+  the queued issues.
+- **Asking a human.** When an agent reaches a decision it shouldn't make alone, it parks the
+  issue with its question, and I get a message on my phone. It doesn't sit waiting in a pane
+  I'm not watching.
 
-<!-- TODO(Mark): keep, cut or reorder these; add any you've already tried. -->
+## What I want to try next
+
+**A pane as a sensor.** Claude starts the dev server, a test watcher or `tail -f` on a log in
+a labeled pane, and checks that pane after each change instead of rerunning everything
+itself. The first request I'd try: "Start the server in another tab and tell me when it's
+ready", then "check the server pane for errors" after each edit.
 
 ## Cheat sheet
 
