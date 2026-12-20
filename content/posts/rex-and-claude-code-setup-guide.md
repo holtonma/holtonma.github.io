@@ -67,8 +67,9 @@ Rex for macOS needs macOS 15 or later. Download it from the
 [installation page](https://www.superlogical.com/rex/docs/installation) and open it like any
 other Mac app.
 
-<!-- TODO(Mark): confirm whether Rex still needs an invite, or whether the public testing
-     beta lets anyone download it today. Part 1 said the public testing beta had started. -->
+<!-- TODO(Mark): confirm whether Rex still needs an invite, or whether anyone can download it
+     today. Superlogical's October 5 post said public testing would start by inviting its mailing
+     list. The installation page doesn't say either way. -->
 
 Rex puts `rex` on the `PATH` of every terminal it opens. Open a Rex terminal and check it:
 
@@ -172,8 +173,16 @@ rex block call -b "$REX_BLOCK" program_resume_records
 One thing to know before you rely on it: Rex saves the resume command in plain text,
 flags included, so don't put a secret in Claude's command line.
 
-<!-- TODO(Mark): a real story here if you have one, like a review or a long task that kept
-     going through a restart or an app update. Also worth checking: whether a rex-pair
+On the evening of December 19 I restarted my home router, and it showed me a small version of
+this. A coding agent was running in a Rex session on a Linux box, and for about eight minutes
+the box couldn't reach my Mac. The box kept its own internet connection, and the agent never
+stopped. It opened its pull request during the outage. Turning the box's Wi-Fi off and on
+fixed the link. That was a lost connection, not a restart, so it doesn't show that session
+restore works. It does show where the work lives: with the server, not with the window I
+happened to be looking through.
+
+<!-- TODO(Mark): keep the router story above, and add a real restart story if you have one,
+     like a review or a long task that kept going through a restart or an app update. Also worth checking: whether a rex-pair
      session's REX_PAIR variables survive a resume, given the note above about the
      environment. -->
 
@@ -212,13 +221,14 @@ What each part does:
 
 ```sh
 rex split --label shell --focus=false            # a plain shell, beside you
-rex send --submit -b shell 'make test'          # type a command and press Enter
+rex send --submit -b shell 'make test'          # type a command and press Enter (newer Rex)
 rex send-key -b shell ctrl+c                     # stop it
 ```
 
 `rex send --submit` pastes the text and presses Enter as one piece of input, so nothing can
-land between the two. Older scripts, including mine, use `rex send` and then
-`rex send-key enter`; `--submit` is the cleaner way now. Use `rex send` for exact text and
+land between the two. The current Rex docs describe it, but the Rex 1.0.1 I have installed
+doesn't have the flag yet. On a build without it, use `rex send` and then
+`rex send-key enter`, which is what my scripts do. Use `rex send` for exact text and
 `rex send-key` for keys like `ctrl+c`, since `send-key` assumes a US keyboard layout.
 
 ### Labels at the prompt, IDs in scripts
@@ -238,7 +248,7 @@ pane.
 ```sh
 rex split --label helper --focus=false --interactive -- claude
 # Claude Code needs a moment to start; with a fresh session, trust the folder first
-rex send --submit -b helper "$(cat task.md)"
+rex send --submit -b helper "$(cat task.md)"   # or: rex send -b helper ... then rex send-key -b helper enter
 ```
 
 That second command is almost word for word from the Rex docs, which use it to send a prompt
@@ -268,7 +278,7 @@ there.
 
 When you want this handoff to be enforced, not just asked for, that's what
 [rex-pair](https://github.com/holtonma/rex-pair) does. It puts Claude Code on the left and a
-read-only reviewer on the right, and a hook keeps Claude in plan mode until the reviewer
+read-only reviewer (Codex, Claude or Google's Antigravity CLI) on the right, and a hook keeps Claude in plan mode until the reviewer
 says `SHIP` for that exact plan. Part 1 covers how it started.
 
 <!-- TODO(Mark): once Part 2 is published, add a link to it here. -->
@@ -306,27 +316,33 @@ rex.action{
 ```
 
 Run `rex config reload`, then `rex do claude_pair`, or search the palette for its title.
-`rex actions` lists the actions the server has loaded, and
-`rex do ~/.config/rex/init.lua --action claude_pair` tries one without reloading.
+`rex config check PATH` loads a config file and reports the actions it defines, without
+touching the running server. `rex actions` lists the actions the server has loaded, and
+`rex do PATH --action claude_pair` runs one from a file without reloading.
 
-<!-- TODO(Mark): I haven't run this action on a Mac. Please try it, or swap in a custom action
-     you already use. If you have your own init.lua actions or other things you built into
-     Rex itself, this is the place to show them: where do they live? -->
+<!-- TODO(Mark): this action was checked with `rex config check` (it loads, one action) and run
+     from a scratch file with `rex do FILE --action claude_pair` in a throwaway session. The
+     result was a new tab with two shell panes split 60/40. In the test, the left pane ran a
+     harmless `sh -c` echo instead of `claude`, so the real `claude` pane and the palette entry
+     are untested. To try it: put the action in your init.lua, run `rex config reload`, then
+     `rex do claude_pair` in a scratch session, and confirm Claude starts on the left. If you
+     have your own init.lua actions, this is the place to show them. -->
 
 **2. Your own skills, rules and hooks on top.** The other way is to teach Claude Code your
 workflow with its own tools, and have those call `rex`. That's what rex-pair is. Its
-installer adds three things that Claude Code already reads:
+installer adds two things that Claude Code already reads, and one file for the reviewer:
 
 - a `PreToolUse` hook on `ExitPlanMode` in `~/.claude/settings.json`, the part that's
   enforced;
 - a rule in `~/.claude/CLAUDE.md` that tells Claude how to send its plan to the review pane
   with `rex send` and wait for the verdict;
-- the review rubric the reviewer reads.
+- the review rubric the reviewer reads, which Claude Code never sees.
 
 None of that lives inside Rex. It works because Rex gives every pane an address, so a rule
 in `CLAUDE.md` can say "send this to block X" and mean it. Part 1 walks through how I built
 it, step by step. [Hopper](https://github.com/holtonma/hopper), my GitHub issue queue, adds a
-Claude Code skill on top of the same idea.
+Claude Code skill on top of the same idea. It has since grown a release-train conductor
+that works with rex-pair too.
 
 Two Rex flags help here. `rex skill setup --project` installs Rex's skill into the current
 repository instead of your account, so it travels with the repo. And `rex skill show` prints
@@ -362,7 +378,8 @@ to most ambitious:
 - **One session per task.** `rex skill setup --session-naming` has agents name their session
   after the task, so the session list becomes a list of what's in flight.
 - **A conductor.** One pane that hands queued issues to worker panes and reads their status
-  badges. My [Hopper](https://github.com/holtonma/hopper) project is heading this way.
+  badges. My [Hopper](https://github.com/holtonma/hopper) project now has a conductor that
+  assembles ready pull requests into release trains, and I want to see how far that goes.
 - **Asking a human.** An agent that reaches a decision it shouldn't make alone, and pings me
   on my phone instead of waiting in a pane I'm not watching.
 
