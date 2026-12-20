@@ -18,8 +18,6 @@ cover:
 
 **The short answer:** linking Google Analytics 4 (GA4) and Google Search Console adds three reports to GA4: the searches that led people to your site, how each landing page does in Google Search, and how your pages do in Google's AI answers. It takes about five minutes and it's free. Verifying your site in Search Console isn't enough. You also have to link the two in GA4, then publish the reports, because they're hidden at first.
 
-> **Updated December 2026: I got this wrong the first time.** The original version of this post said that adding the site verification tag connects the two tools. It doesn't. The tag only proves that you own the site. I found out when I checked my own blog and there was no link. This version has the step I missed, and I've checked the rest against Google's current help pages.
-
 ## What each tool knows
 
 | | Search Console | Google Analytics 4 |
@@ -41,7 +39,7 @@ You need the Editor role in GA4, and you need to be a verified owner in Search C
 SiteVerificationTag = "your-verification-string"
 ```
 
-**2. Link the two in GA4.** This is the step I missed.
+**2. Link the two in GA4.** This is the step that's easy to miss.
 
 1. Open **Admin**. Under **Product links**, click **Search Console Links**.
 2. Click **Link**, then **Choose accounts**, pick your site and confirm.
@@ -83,9 +81,9 @@ When I first wrote this, I ended by wondering what AI tools would do to this kin
 - **GA4's AI Assistant channel** counts visits from tools like ChatGPT, Gemini and Copilot. Over the last 90 days, this blog had 20 of those visits and 368 from search engines. Google's own AI Overviews and AI Mode [count as organic search](https://support.google.com/analytics/answer/9756891).
 - **Bing Webmaster Tools' AI Performance report** counts how often Microsoft Copilot, Bing's AI summaries and some partners cite your pages. It also shows a sample of the phrases the AI used to find them.
 
-That second report surprised me. My blog was cited 63 times in three months, and 33 of those were **this post**, mistake included. It gets almost no visits from search, so GA4 alone would have told me to forget about it. My posts on [Devin and Kimi K3](/posts/devin_kimi_k3_and_the_rl_flywheel/) and [the Rex terminal](/posts/exploring-rex-part-1-addressable-panes/) came next. Each one explains a specific thing.
+That second report surprised me. My blog was cited 63 times in three months, and 33 of those were **this post**. It gets almost no visits from search, so GA4 alone would have told me to forget about it. My posts on [Devin and Kimi K3](/posts/devin_kimi_k3_and_the_rl_flywheel/) and [the Rex terminal](/posts/exploring-rex-part-1-addressable-panes/) came next. Each one explains a specific thing.
 
-A citation isn't a visit. Most people read the answer and move on. But if an AI is quoting your page, what the page says had better be right, and that's why I came back to fix this one.
+A citation isn't a visit. Most people read the answer and move on. But if an AI is quoting your page, what the page says had better be right, and that's why I came back to update this one.
 
 ## Is it worth it?
 
@@ -100,5 +98,7 @@ Yes, if you write to be found. You can get most of this by opening both tools, a
 - [Customize report navigation](https://support.google.com/analytics/answer/10460557): how to publish a collection
 - [Search Console's Generative AI performance report](https://support.google.com/webmasters/answer/16984139)
 - [Introducing AI Performance in Bing Webmaster Tools](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)
+
+**Correction, December 2026:** an earlier version said the verification tag connects the two tools. It only verifies ownership. Linking them is a separate step, covered above.
 
 *Checked on December 20, 2026. Google moves its menus often, so if a step doesn't match, the first link above is the one to trust.*
