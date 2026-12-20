@@ -221,14 +221,14 @@ What each part does:
 
 ```sh
 rex split --label shell --focus=false            # a plain shell, beside you
-rex send --submit -b shell 'make test'          # type a command and press Enter (newer Rex)
+rex send -b shell 'make test'                    # type a command
+rex send-key -b shell enter                      # press Enter
 rex send-key -b shell ctrl+c                     # stop it
 ```
 
-`rex send --submit` pastes the text and presses Enter as one piece of input, so nothing can
-land between the two. The current Rex docs describe it, but the Rex 1.0.1 I have installed
-doesn't have the flag yet. On a build without it, use `rex send` and then
-`rex send-key enter`, which is what my scripts do. Use `rex send` for exact text and
+The current Rex docs also describe `rex send --submit`, which pastes the text and presses
+Enter as one piece of input, so nothing can land between the two. The Rex 1.0.1 I have
+installed doesn't have that flag, so these examples use two commands, as my scripts do. Use `rex send` for exact text and
 `rex send-key` for keys like `ctrl+c`, since `send-key` assumes a US keyboard layout.
 
 ### Labels at the prompt, IDs in scripts
@@ -248,7 +248,8 @@ pane.
 ```sh
 rex split --label helper --focus=false --interactive -- claude
 # Claude Code needs a moment to start; with a fresh session, trust the folder first
-rex send --submit -b helper "$(cat task.md)"   # or: rex send -b helper ... then rex send-key -b helper enter
+rex send -b helper "$(cat task.md)"
+rex send-key -b helper enter
 ```
 
 That second command is almost word for word from the Rex docs, which use it to send a prompt
@@ -336,7 +337,7 @@ installer adds two things that Claude Code already reads, and one file for the r
   enforced;
 - a rule in `~/.claude/CLAUDE.md` that tells Claude how to send its plan to the review pane
   with `rex send` and wait for the verdict;
-- the review rubric the reviewer reads, which Claude Code never sees.
+- the review rubric the reviewer reads.
 
 None of that lives inside Rex. It works because Rex gives every pane an address, so a rule
 in `CLAUDE.md` can say "send this to block X" and mean it. Part 1 walks through how I built
