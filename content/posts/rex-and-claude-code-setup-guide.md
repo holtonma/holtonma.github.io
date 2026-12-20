@@ -8,10 +8,14 @@ TocOpen: false
 date: 2026-12-16T09:00:00-05:00
 author: "Mark Holton"
 draft: true
-# TODO(Mark): cover image, alt text and caption, like Part 1
+cover:
+    image: "/images/rex-and-claude-code-setup-guide-hero.jpg"
+    alt: "Two terminal windows built as machines in a dark blue and purple factory, joined by a glass tube of glowing color. In the left one, a smiling robot reaches through a round opening. In the right one, a happy robot in goggles holds a row of four blocks with green checks. A person with a coffee mug walks away."
+    caption: "The agents keep working in their panes while I go get coffee."
 ---
 
-<!-- TODO(Mark): hero image and caption -->
+![Two terminal windows built as machines in a dark blue and purple factory, joined by a glass tube of glowing color. In the left one, a smiling robot reaches through a round opening. In the right one, a happy robot in goggles holds a row of four blocks with green checks. A person with a coffee mug walks away.](/images/rex-and-claude-code-setup-guide-hero.jpg)
+*The agents keep working in their panes while I go get coffee.*
 
 In [Part 1](/posts/exploring-rex-part-1-addressable-panes/) I wired Claude Code and Codex
 together across two Rex panes so I could stop being the human clipboard between them. That
