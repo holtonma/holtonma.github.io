@@ -4,7 +4,7 @@ date: 2026-10-25T09:00:00-04:00
 draft: false
 tags: ["personal-growth", "career", "values", "ambition", "AI engineering"]
 categories: ["reflection"]
-description: "On ambition, curiosity, and finding fulfillment in the pursuit of progress."
+description: "Why titles and certifications make poor motivation: an internal compass, Warren Buffett's Inner Scorecard, and what I learned earning an AI certification."
 author: "Mark Holton"
 cover:
     image: "/images/fulfilled-by-learning-external-trap.jpg"
