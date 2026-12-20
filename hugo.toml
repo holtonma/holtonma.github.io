@@ -12,7 +12,7 @@ lastmod = ["lastmod", ":git", "date", "publishDate"]
 [params]
 env = "production"
 title = "Mark Holton"
-description = "Mark Holton on building software with AI agents, software architecture, and lessons learned the hard way."
+description = "Software architect Mark Holton on building software with AI agents, distributed systems, software architecture, self-hosting, and lessons learned the hard way."
 keywords = ["software", "development", "technology", "programming"]
 author = "Mark Holton"
 DateFormat = "January 2, 2006"
