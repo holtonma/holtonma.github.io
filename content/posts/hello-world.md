@@ -1,10 +1,11 @@
 ---
 title: "On the board with Hugo"
 date: 2025-06-20T12:00:00-08:00
+lastmod: 2025-07-06T15:21:45-04:00
 draft: false
 tags: ["hello", "first-post", "blogging"]
 categories: ["General"]
-description: "Software Architect | Building Resilient, Agent-Driven Data Platforms"
+description: "My first post: what I plan to write about, from software architecture and data platforms to AI agents, and the tools this blog is built with."
 cover:
     image: "/images/data_engineer.jpg"
     alt: "Data Engineer"

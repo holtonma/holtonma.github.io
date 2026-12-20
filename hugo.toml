@@ -12,7 +12,7 @@ lastmod = ["lastmod", ":git", "date", "publishDate"]
 [params]
 env = "production"
 title = "Mark Holton"
-description = "A blog about software development and technology"
+description = "Mark Holton on building software with AI agents, software architecture, and lessons learned the hard way."
 keywords = ["software", "development", "technology", "programming"]
 author = "Mark Holton"
 DateFormat = "January 2, 2006"
@@ -144,8 +144,22 @@ enable = true
 block = [['\[', '\]'], ['$$', '$$']]
 inline = [['\(', '\)']]
 
+# /llms.txt lists every published post for AI tools, and /llms-full.txt has their full text (#16).
+# Hugo writes both on every build. See layouts/index.llms.txt and layouts/index.llmsfull.txt.
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
+
+[outputFormats.llmsfull]
+mediaType = "text/plain"
+baseName = "llms-full"
+isPlainText = true
+notAlternative = true
+
 [outputs]
-home = ["HTML", "RSS", "JSON"]
+home = ["HTML", "RSS", "JSON", "llms", "llmsfull"]
 section = ["HTML", "RSS"]
 
 [sitemap]

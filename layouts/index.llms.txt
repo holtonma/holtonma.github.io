@@ -1,0 +1,16 @@
+# {{ site.Params.title }}
+
+> {{ site.Params.description }}
+{{ with site.GetPage "/about" }}
+{{ .Description }}
+{{ end }}
+## Posts
+
+{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}
+{{ end }}
+## Optional
+
+- [About]({{ "about/" | absURL }}): background, publications and patents
+- [RSS]({{ "index.xml" | absURL }}): new posts as a feed
+- [Full text of every post]({{ "llms-full.txt" | absURL }}): all the posts above in one file

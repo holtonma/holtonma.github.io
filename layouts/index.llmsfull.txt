@@ -1,0 +1,15 @@
+# {{ site.Params.title }}
+
+> {{ site.Params.description }}
+{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+---
+
+## {{ .Title }}
+
+URL: {{ .Permalink }}
+Published: {{ .Date.Format "2006-01-02" }}
+{{ with .Description }}Summary: {{ . }}
+{{ end }}
+{{/* Shortcodes become real links, Hugo's own page markers are taken out, and links within the site get its address. */ -}}
+{{ .RenderShortcodes | replaceRE `\{\{__hugo_ctx[^}]*\}\}\n?` "" | replaceRE `\]\(/([^/])` (printf "](%s$1" ("/" | absURL)) }}
+{{ end }}
