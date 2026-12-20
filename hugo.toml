@@ -3,6 +3,11 @@ languageCode = 'en-us'
 title = 'Mark Holton - Hands on Software Architect'
 theme = 'PaperMod'
 googleAnalytics = 'G-3VHWR9KEC4'
+# "Last changed" dates (sitemap, structured data) come from each file's last commit, unless the post sets lastmod.
+enableGitInfo = true
+
+[frontmatter]
+lastmod = ["lastmod", ":git", "date", "publishDate"]
 
 [params]
 env = "production"

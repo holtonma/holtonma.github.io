@@ -1,4 +1,4 @@
-{{- /* PaperMod's single.html, plus the Share menu and its script. */ -}}
+{{- /* PaperMod's single.html, plus the Share menu and its script, and the date a post was updated. */ -}}
 {{- define "main" }}
 
 {{- /* The Share menu goes on the post's opening image, or under the title when there's none. */ -}}
@@ -26,6 +26,9 @@
     {{- if not (.Param "hideMeta") }}
     <div class="post-meta">
       {{- partial "post_meta.html" . -}}
+      {{- /* Only when it was changed on a later day. Set lastmod in a post to choose the date yourself. */ -}}
+      {{- $day := "2006-01-02" }}
+      {{- if and (not .Date.IsZero) (gt (.Lastmod.Format $day) (.Date.Format $day)) }}&nbsp;·&nbsp;<time datetime="{{ .Lastmod.Format $day }}">Updated {{ .Lastmod.Format (default "January 2, 2006" site.Params.DateFormat) }}</time>{{ end -}}
       {{- partial "translation_list.html" . -}}
       {{- partial "edit_post.html" . -}}
       {{- partial "post_canonical.html" . -}}
