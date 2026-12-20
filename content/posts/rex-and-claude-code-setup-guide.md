@@ -395,7 +395,7 @@ to most ambitious:
 | `rex ls` | Lists sessions |
 | `rex split --label NAME -- CMD` | Opens a pane beside the current one |
 | `rex split ... --wait -- CMD` | Same, then waits and returns CMD's exit status |
-| `rex send --submit -b NAME 'TEXT'` | Types TEXT into a pane and presses Enter |
+| `rex send -b NAME 'TEXT'`, then `rex send-key -b NAME enter` | Types TEXT into a pane and presses Enter |
 | `rex send-key -b NAME ctrl+c` | Sends key presses |
 | `rex capture -b NAME --trim` | Prints a pane's screen and scrollback |
 | `rex wait NAME` | Waits for a pane's program to exit |
