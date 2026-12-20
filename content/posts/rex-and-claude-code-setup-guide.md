@@ -71,7 +71,7 @@ Rex for macOS needs macOS 15 or later. Download it from the
 [installation page](https://www.superlogical.com/rex/docs/installation) and open it like any
 other Mac app.
 
-You don't need an invite or an account anymore. Superlogical [opened it to everyone](https://www.superlogical.com/updates/rss.xml)
+You don't need an invite or an account anymore. Superlogical [opened it to everyone](https://www.superlogical.com/updates/rex-available-to-everyone)
 on December 3, 2026, after two months of invited testing.
 
 Rex puts `rex` on the `PATH` of every terminal it opens. Open a Rex terminal and check it:
