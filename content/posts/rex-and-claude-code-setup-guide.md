@@ -71,9 +71,8 @@ Rex for macOS needs macOS 15 or later. Download it from the
 [installation page](https://www.superlogical.com/rex/docs/installation) and open it like any
 other Mac app.
 
-<!-- TODO(Mark): confirm whether Rex still needs an invite, or whether anyone can download it
-     today. Superlogical's October 5 post said public testing would start by inviting its mailing
-     list. The installation page doesn't say either way. -->
+You don't need an invite or an account anymore. Superlogical [opened it to everyone](https://www.superlogical.com/updates/rss.xml)
+on December 3, 2026, after two months of invited testing.
 
 Rex puts `rex` on the `PATH` of every terminal it opens. Open a Rex terminal and check it:
 
@@ -407,7 +406,8 @@ to most ambitious:
 | `rex do ACTION` | Runs a built-in or custom action |
 | `rex actions` | Lists the custom actions the server has loaded |
 
-<!-- TODO(Mark): a closing line in your own voice. -->
+Start with one pane and one request. The first time you come back from coffee and the tests are
+already fixed, you'll see why I stopped babysitting terminals.
 
 ## Sources
 
