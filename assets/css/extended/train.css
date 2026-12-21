@@ -1,0 +1,49 @@
+/* The railroad track under the header, and the train that sometimes runs on it (layouts/partials/train.html). */
+.header {
+    box-shadow: none;
+}
+
+.rail {
+    position: relative;
+    height: 18px;
+    overflow: hidden;
+    pointer-events: none;
+    /* Two rails over a row of wooden ties. */
+    background:
+        linear-gradient(var(--rail), var(--rail)) 0 5px / 100% 2px no-repeat,
+        linear-gradient(var(--rail), var(--rail)) 0 11px / 100% 2px no-repeat,
+        repeating-linear-gradient(90deg, var(--tie) 0 5px, transparent 5px 13px) 0 2px / 100% 14px no-repeat;
+    --rail: rgba(120, 120, 120, 0.9);
+    --tie: rgba(138, 106, 74, 0.85);
+}
+
+.dark .rail {
+    --rail: rgba(170, 170, 170, 0.75);
+    --tie: rgba(138, 106, 74, 0.8);
+}
+
+.rail svg.train {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 18px;
+    transform: translateX(-100%);
+    will-change: transform;
+}
+
+.rail .twinkle {
+    animation: twinkle 0.9s steps(2, jump-none) infinite alternate;
+}
+
+.rail .twinkle:nth-child(2n) {
+    animation-delay: 0.45s;
+}
+
+@keyframes twinkle {
+    from { opacity: 1; }
+    to { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail svg.train { display: none; }
+}
