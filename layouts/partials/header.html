@@ -131,7 +131,9 @@
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                    {{- /* Home lists every post, so it is also the current item on a post and on /posts/. */}}
+                    {{- $home_url := "/" | absLangURL }}
+                    <span {{- if or (eq $menu_item_url $page_url) (and (eq $menu_item_url $home_url) (eq $currentPage.Section "posts")) }} class="active" {{- end }}>
                         {{- .Pre }}
                         {{- .Name -}}
                         {{ .Post -}}
