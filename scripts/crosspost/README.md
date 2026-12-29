@@ -53,6 +53,7 @@ Then in Substack, review the draft against the Hugo post → **Publish** → cho
 | `.svg` image | rasterized to PNG (Substack only takes JPEG, PNG, GIF, WebP) |
 | `<video poster="/images/…">` with one `<source src="/videos/…">` | the poster image, then a "▶ Watch the video on the blog" link (neither site takes video through its API; on Substack you can drag the MP4 into the draft by hand) |
 | `[^n]` side notes | Substack footnotes |
+| `[^n]` inside a caption | moved to the end of the paragraph after the image (or before it), on both targets, since a caption can't hold a footnote |
 | `$` in prose | escaped, so python-substack doesn't read it as LaTeX |
 | — | "Originally published at <permalink>" footer |
 
