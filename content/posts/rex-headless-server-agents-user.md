@@ -220,6 +220,6 @@ The line had already started to bend in the two weeks before, as I built rex-pai
 
 It's also a count, not a measure of value. It shows how much is moving through. What matters is what comes out the other side. Over the break, my agents were able to ship [an iOS app and an Android app](https://eyeonmajors.com/apps).
 
-The agents work "over there". I look in when I want to.
+The agents work "over there". I conduct from my laptop when they need me.
 
 [^count]: December 1 to 11, against December 13 to 28. GitHub counts commits, pull requests, reviews and issues. Agents wrote most of that code, under my account.
