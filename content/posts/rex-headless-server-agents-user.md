@@ -8,18 +8,22 @@ TocOpen: false
 date: 2026-12-29T09:00:00-05:00
 author: "Mark Holton"
 draft: false
+summary: "I close my laptop and my coding agents keep working. They run on a small Linux box, in terminal panes that belong to a background service. This is how it's set up, how I keep the agents apart from the rest of that machine, and what I found out when its Wi-Fi died."
 cover:
-    image: "/images/rex-server-share.png"
-    alt: "A Rex window with two panes on a Linux box: Claude Code writing code on the left, and a reviewer's notes ending in VERDICT: SHIP on the right."
-    hidden: true
+    image: "/images/rex-server-hero.jpg"
+    alt: "A night scene. On the left, a small cottage with a computer tower built into its wall glows from within, and robots work at desks behind its windows. A fence with a padlocked gate surrounds it. On the right, a man with glasses sits at a desk with a laptop, smiling over a mug of coffee. One glowing cable connects the two."
+    caption: "The agents have their own place, their own fence and their own work."
 ---
 
-![Rex's session list on my Mac, filtered to "hopp". Under "This Mac" there are two sessions. Under the Linux box there are four: pop-os-hopper, conductor-hopper, hopper-368 and hopper-369.](/images/rex-server-session-list.png)
-*One list, two computers. The bottom four sessions are running on the Linux box.[^names]*
+![A night scene. On the left, a small cottage with a computer tower built into its wall glows from within, and robots work at desks behind its windows. A fence with a padlocked gate surrounds it. On the right, a man with glasses sits at a desk with a laptop, smiling over a mug of coffee. One glowing cable connects the two.](/images/rex-server-hero.jpg)
+*The agents have their own place, their own fence and their own work.*
 
 I close my laptop and my coding agents keep working. Since December 12, they haven't been running on it.
 
 They run on a small Linux box (on [Pop!_OS](https://system76.com/pop/), an Ubuntu flavor[^omarchy]), in terminal panes that belong to a background service. Nobody has to be logged in there, and no window has to be open. My Mac is just how I look in.
+
+![Rex's session list on my Mac, filtered to "hopp". Under "This Mac" there are two sessions. Under the Linux box there are four: pop-os-hopper, conductor-hopper, hopper-368 and hopper-369.](/images/rex-server-session-list.png)
+*One list, two computers. The bottom four sessions are running on the Linux box.[^names]*
 
 This is how it's set up today, how I keep the agents apart from the rest of that machine, and what I found out when its Wi-Fi died.
 
