@@ -15,11 +15,14 @@ from crosspost.convert import (
 REPO = Path(__file__).resolve().parents[3]
 POSTS = REPO / "content" / "posts"
 
-# Table blocks counted by hand (outside fenced code) on 2026-11-27.
+# Table blocks counted by hand (outside fenced code), last on 2026-12-29.
 EXPECTED_TABLES = {
     "claude-sub-agents.md": 3,
     "Devin_Kimi_K3_and_the_RL_Flywheel.md": 1,
+    "ga4_search_console_integration.md": 1,
+    "hopper-update-december-19.md": 1,
     "professional-home-infrastructure.md": 1,
+    "rex-headless-server-agents-user.md": 2,
     "self-hosting-rails-cloudflare-tunnels.md": 2,
     "suggest-watch-rag-llm.md": 1,
     "what-i-shipped-last-month.md": 1,
@@ -77,6 +80,42 @@ def test_image_with_italic_caption_becomes_figure():
     assert a.problems == []
     (fig,) = a.figures
     assert (fig.alt, fig.caption) == ("Alt text", "The caption")
+
+
+NOTE = "\n[^n]: The note.\n"
+
+
+@pytest.mark.parametrize("captions", ["title", "figcaption"])
+def test_footnote_in_a_caption_moves_to_the_paragraph_after_the_image(captions):
+    body = "Before.\n\n![Alt](/images/x.png)\n*The caption.[^n]*\n\nAfter, on\ntwo lines.\n\nLast.\n" + NOTE
+    a = analyze(body)
+    assert a.problems == []
+    assert a.footnote_refs == 1
+    assert a.figures[0].caption == "The caption."
+    style = Style(locate=lambda ref: f"https://example.com{ref}", captions=captions)
+    md = rewrite(body, a, REPO, [], {}, {}, "https://example.com/p/", style)
+    assert "After, on\ntwo lines.[^n]\n\nLast.\n" in md
+    assert "The caption.[^n]" not in md
+    assert md.count("[^n]") == 2  # the moved reference, and the note itself
+
+
+@pytest.mark.parametrize("after", ["## Heading\n", "- a list\n", "![Next](/images/y.png)\n", ""])
+def test_footnote_in_a_caption_moves_before_the_image_when_no_paragraph_follows(after):
+    body = "Before.\n\n![Alt](/images/x.png)\n*The caption.[^n]*\n\n" + after + NOTE
+    a = analyze(body)
+    assert a.problems == []
+    md = rewrite(body, a, REPO, [], {}, {}, "https://example.com/p/")
+    assert "Before.[^n]\n" in md
+
+
+def test_footnote_in_a_caption_with_no_paragraph_beside_it_blocks():
+    a = analyze("## One\n\n![Alt](/images/x.png)\n*The caption.[^n]*\n\n## Two\n" + NOTE, line_offset=10)
+    assert any("line 13: the caption has a footnote" in p for p in a.problems)
+
+
+def test_inline_note_in_a_caption_still_blocks():
+    a = analyze("![Alt](/images/x.png)\n*The caption.^[A note.]*\n\nAfter.\n")
+    assert any("shares its paragraph" in p for p in a.problems)
 
 
 def test_small_fragment_is_dropped_from_image_src():

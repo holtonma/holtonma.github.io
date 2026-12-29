@@ -85,6 +85,10 @@ class Figure:
     # A #pair paragraph's earlier images, as (src, alt). They sit side by side on the
     # blog; the targets show them one after another, the caption under the last.
     before: list[tuple[str, str]] = field(default_factory=list)
+    # Labels of the side notes inside the caption. Neither target's caption can hold a
+    # footnote, so rewrite moves them to the end of the paragraph on note_line.
+    notes: list[str] = field(default_factory=list)
+    note_line: int | None = None
 
 
 @dataclass
@@ -176,7 +180,32 @@ def analyze(body: str, line_offset: int = 0) -> Analysis:
         elif t.type == "inline":
             _check_inline(t, tokens, i, a, where(t))
         i += 1
+    for fig in a.figures:
+        if fig.notes:
+            fig.note_line = _note_line(tokens, fig)
+            if fig.note_line is None:
+                a.problems.append(
+                    f"line {fig.start + 1 + line_offset}: the caption has a footnote, and there is no "
+                    f"paragraph right after or before the image to move it to ({fig.src})"
+                )
     return a
+
+
+def _note_line(tokens: list[Token], fig: Figure) -> int | None:
+    """The last line of the plain paragraph next to a figure: the one after it, else before it.
+
+    After comes first: by then the reader has seen the picture the note is about.
+    """
+    top = [n for n, t in enumerate(tokens) if t.level == 0 and t.map and t.nesting >= 0]
+    at = next((k for k, n in enumerate(top) if tokens[n].map[0] == fig.start), None)
+    if at is None:
+        return None  # the image sits inside a list or a quote
+    for k in (at + 1, at - 1):
+        if 0 <= k < len(top) and tokens[top[k]].type == "paragraph_open":
+            inline = tokens[top[k] + 1]
+            if not any(c.type == "image" for c in inline.children or []):
+                return tokens[top[k]].map[1] - 1
+    return None
 
 
 def _attr(html: str, name: str) -> str | None:
@@ -206,6 +235,8 @@ def _check_video(tok: Token, a: Analysis, where: str) -> None:
 def _caption_of(children: list[Token]) -> tuple[str | None, bool]:
     """For [image, softbreak, em_open, ..., em_close], return (caption, ok).
 
+    Footnote references in the caption are left out of its text; see _caption_notes.
+
     ok is False when the paragraph holds anything other than a lone image or the
     blog's image-plus-italic-caption pattern. A #pair paragraph has more than one
     image, one per line, before its caption: [image, softbreak, image, ...].
@@ -229,9 +260,14 @@ def _caption_of(children: list[Token]) -> tuple[str | None, bool]:
         and rest[-1].type == "em_close"
     ):
         inner = rest[2:-1]
-        if all(k.type in ("text", "code_inline") for k in inner):
-            return "".join(k.content for k in inner).strip(), True
+        if all(k.type in ("text", "code_inline") or _note_label(k) for k in inner):
+            return "".join(k.content for k in inner if not _note_label(k)).strip(), True
     return None, False
+
+
+def _note_label(tok: Token) -> str | None:
+    """The label of a [^label] reference. An inline ^[note] has none, so it can't be moved."""
+    return tok.meta.get("label") if tok.type == "footnote_ref" else None
 
 
 def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where: str):
@@ -262,7 +298,10 @@ def _check_inline(tok: Token, tokens: list[Token], idx: int, a: Analysis, where:
     if in_paragraph and ok:
         img = images[-1]
         before = [(i.attrs["src"], i.content) for i in images[:-1]]
-        a.figures.append(Figure(img.attrs["src"], img.content, caption, tok.map[0], tok.map[1], small, before))
+        notes = [label for c in children if (label := _note_label(c))]
+        a.figures.append(
+            Figure(img.attrs["src"], img.content, caption, tok.map[0], tok.map[1], small, before, notes)
+        )
     else:
         a.problems.append(
             f"{where}: image shares its paragraph with other content; "
@@ -399,6 +438,9 @@ def rewrite(
     """
     style = style or substack_style(repo)
     lines = body.split("\n")
+    for fig in analysis.figures:
+        if fig.note_line is not None:
+            lines[fig.note_line] = lines[fig.note_line].rstrip() + "".join(f"[^{n}]" for n in fig.notes)
     code_ranges = _fence_ranges(body)
 
     replacements: list[tuple[int, int, str]] = []
