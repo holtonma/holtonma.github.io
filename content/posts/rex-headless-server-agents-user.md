@@ -10,13 +10,13 @@ author: "Mark Holton"
 draft: false
 summary: "I close my laptop and my coding agents keep working. They run on a small Linux box, in terminal panes that belong to a background service. This is how it's set up, how I keep the agents apart from the rest of that machine, and what I found out when its Wi-Fi died."
 cover:
-    image: "/images/rex-server-hero.jpg"
-    alt: "A night scene. On the left, a small cottage with a computer tower built into its wall glows from within, and robots work at desks behind its windows. A fence with a padlocked gate surrounds it. On the right, a man with glasses sits at a desk with a laptop, smiling over a mug of coffee. One glowing cable connects the two."
-    caption: "The agents have their own place, their own fence and their own work."
+    image: "/images/rex-server-orchestration.jpg"
+    alt: "A night scene. On the left, a small cottage with a computer tower built into its wall glows from within, and robots work at desks and screens behind its windows. A fence with a padlocked gate surrounds it. On the right, a man with glasses sits at a laptop and moves cards on a glowing see-through display, with a whiteboard full of diagrams behind him. One glowing cable connects the two."
+    caption: "Agentic orchestration with Rex server: I direct the work from my Mac. The agents do it on their own box, sandboxed as their own user, myagents."
 ---
 
-![A night scene. On the left, a small cottage with a computer tower built into its wall glows from within, and robots work at desks behind its windows. A fence with a padlocked gate surrounds it. On the right, a man with glasses sits at a desk with a laptop, smiling over a mug of coffee. One glowing cable connects the two.](/images/rex-server-hero.jpg)
-*The agents have their own place, their own fence and their own work.*
+![A night scene. On the left, a small cottage with a computer tower built into its wall glows from within, and robots work at desks and screens behind its windows. A fence with a padlocked gate surrounds it. On the right, a man with glasses sits at a laptop and moves cards on a glowing see-through display, with a whiteboard full of diagrams behind him. One glowing cable connects the two.](/images/rex-server-orchestration.jpg)
+*Agentic orchestration with Rex server: I direct the work from my Mac. The agents do it on their own box, sandboxed as their own user, `myagents`.*
 
 I close my laptop and my coding agents keep working. Since December 12, they haven't been running on it.
 
