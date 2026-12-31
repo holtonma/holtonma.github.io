@@ -117,6 +117,8 @@ Solo side quests are me pushing to explore, learn and understand.[^seeds] [Hoppe
 
 **[KEEP](https://getkeep.app)** started in November 2025 as a way to track investments across accounts, and with a question I couldn't answer easily: what do I actually own? The first version was a small Python viewer. Two weeks later I was rebuilding it as a Mac app in Rust with [Tauri v2](https://v2.tauri.app/), which was a new part of the stack for me. It taught me to think hard about privacy, because the data was my own.
 
+**[Notify](https://notifyagents.dev)** is the newest, and I'm building it now. It lets AI agents ask a person before they do anything risky, and keeps a signed record of every question and every answer. What I'm exploring: how people stay in control as agents do more on their own, and how to prove later what was asked and what was answered. The service is in Rust, so I get to keep pushing on that, too.
+
 [^seeds]: Sam Altman, [on a year he spent exploring](https://x.com/a16z/status/2137663198383964610): "almost all of it didn't work out. But the seeds were planted for things that worked in deep ways later."
 
 ## What's next
