@@ -1,7 +1,7 @@
 /* A small photo beside a paragraph that opens full size when clicked. In a post, start the
    paragraph with [![alt](/images/x-small.jpg)](/images/x.jpg): any link whose picture name ends
-   in -small.jpg gets this. */
-.post-content a:has(> img[src$="-small.jpg"]) {
+   in -small gets this, and one ending in -badge-small is a little narrower. */
+.post-content a:has(> img[src*="-small."]) {
   float: right;
   width: 150px;
   margin: 6px 0 12px 22px;
@@ -9,21 +9,29 @@
   cursor: zoom-in;
 }
 
-.post-content a > img[src$="-small.jpg"] {
+.post-content a > img[src*="-small."] {
   display: block;
   width: 100%;
   margin: 0;
   border-radius: 8px;
 }
 
-.post-content a:has(> img[src$="-small.jpg"]):hover img,
-.post-content a:has(> img[src$="-small.jpg"]):focus-visible img {
+.post-content a:has(> img[src*="-small."]):hover img,
+.post-content a:has(> img[src*="-small."]):focus-visible img {
   opacity: 0.88;
 }
 
 @media (max-width: 480px) {
-  .post-content a:has(> img[src$="-small.jpg"]) {
+  .post-content a:has(> img[src*="-small."]) {
     width: 112px;
     margin: 6px 0 8px 14px;
   }
+}
+
+.post-content a:has(> img[src*="-badge-small."]) {
+  width: 104px;
+}
+
+.post-content a > img[src*="-badge-small."] {
+  border-radius: 0;
 }
