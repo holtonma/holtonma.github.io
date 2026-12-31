@@ -113,12 +113,11 @@ Reading this now, it might be tempting to say it was easy, or lucky. I have been
 
 Solo side quests are me pushing to explore, learn and understand.[^seeds] [Hopper](https://github.com/holtonma/hopper), which keeps my queue of work moving, and [rex-pair](https://github.com/holtonma/rex-pair), where a second AI model reviews the first one's work, started that way. Two others go back further, or closer to home.
 
-**[EyeOnMajors](https://eyeonmajors.com)** has followed me through most of this path. It began as a pen-and-paper golf game with friends when I was a kid, then became a spreadsheet. By 2005 it was a ColdFusion site. In 2009 I was rebuilding it in Ruby.[^eom] I came back to it in 2024, this time to learn how far one person can take a product with AI tools. Each version is a snapshot of what I knew at the time.
+**[EyeOnMajors](https://eyeonmajors.com)** has followed me through most of this path. It began as a pen-and-paper golf game with friends when I was a kid, then became a spreadsheet. By 2005 it was a ColdFusion site. In 2009 I was rebuilding it in Ruby. I came back to it in 2024, this time to learn how far one person can take a product with AI tools. Each version is a snapshot of what I knew at the time.
 
 **KEEP** started in November 2025 with a question I couldn't answer easily: across all my accounts, what do I actually own? The first version was a small Python viewer. Two weeks later I was rebuilding it as a Mac app in Rust, which was a new part of the stack for me. It taught me to think hard about privacy, because the data was my own.
 
 [^seeds]: Sam Altman, [on a year he spent exploring](https://x.com/a16z/status/2137663198383964610): "almost all of it didn't work out. But the seeds were planted for things that worked in deep ways later."
-[^eom]: In December 2009 I also started a repository described as "iphone, blackberry, android eom app." The app shipped in December 2026. Some side quests take 17 years.
 
 ## What's next
 
