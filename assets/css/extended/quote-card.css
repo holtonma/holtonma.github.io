@@ -1,0 +1,72 @@
+/* A quote that ends with an italic signature line stands out as a white card
+   with dark text, in the light and the dark theme. Other quotes don't change.
+     > What they said.
+     >
+     > *Name, where, when* */
+.post-content blockquote:has(> p + p:last-child > em:only-child) {
+    margin: 28px 0 32px;
+    padding: 28px 32px;
+    background: #fff;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    border-inline-start: 6px solid #1a7f37;
+    border-radius: 8px;
+    font-size: 1.05em;
+    line-height: 1.65;
+}
+.post-content blockquote > p + p:last-child > em:only-child {
+    font-style: normal;
+    font-weight: 600;
+}
+.post-content blockquote:has(> p + p:last-child > em:only-child) > p:last-child {
+    margin-bottom: 0;
+}
+@media screen and (max-width: 600px) {
+    .post-content blockquote:has(> p + p:last-child > em:only-child) { padding: 20px; }
+}
+
+/* Large light gray quotation marks: one hangs left of the first line, one
+   follows the last word, before the signature. */
+.post-content blockquote:has(> p + p:last-child > em:only-child) {
+    position: relative;
+    padding-inline-start: 68px;
+}
+.post-content blockquote:has(> p + p:last-child > em:only-child) > p:first-child::before,
+.post-content blockquote:has(> p + p:last-child > em:only-child) > p:nth-last-child(2)::after {
+    color: #c4c8cd;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 4.5rem;
+    font-style: normal;
+    line-height: 0;
+}
+.post-content blockquote:has(> p + p:last-child > em:only-child) > p:first-child::before {
+    content: "\201C";
+    position: absolute;
+    inset-inline-start: 20px;
+    top: 62px;
+}
+.post-content blockquote:has(> p + p:last-child > em:only-child) > p:nth-last-child(2)::after {
+    content: "\201D";
+    margin-inline-start: 6px;
+    vertical-align: -0.42em;
+}
+@media screen and (max-width: 600px) {
+    .post-content blockquote:has(> p + p:last-child > em:only-child) { padding-inline-start: 48px; }
+    .post-content blockquote:has(> p + p:last-child > em:only-child) > p:first-child::before,
+    .post-content blockquote:has(> p + p:last-child > em:only-child) > p:nth-last-child(2)::after { font-size: 3.25rem; }
+    .post-content blockquote:has(> p + p:last-child > em:only-child) > p:first-child::before { inset-inline-start: 12px; top: 46px; }
+}
+
+/* An italic line right under a quote card is its caption, in the same style
+   as a picture's caption (captions.css). */
+.post-content blockquote:has(> p + p:last-child > em:only-child) + p:has(> em:only-child) {
+    margin: -20px 0 32px;
+}
+.post-content blockquote:has(> p + p:last-child > em:only-child) + p > em:only-child {
+    display: block;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--secondary);
+}
