@@ -103,7 +103,7 @@ Reading this now, it might be tempting to say it was easy, or lucky. I have been
 [^patents]: [Scanned beam imager](https://patents.google.com/patent/US7232071B2/en) (US 7,232,071) and [Apparatuses and methods for utilizing non-ideal light sources](https://patents.google.com/patent/US7262765B2/en) (US 7,262,765), both granted in 2007.
 [^guppy]: A 747 that Boeing converted to fly in big pieces of the 787.
 [^sfpatent]: [Signals and measurement of business goals in a chatbot platform](https://patents.google.com/patent/US12111827B2/en) (US 12,111,827), granted in 2024.
-[^awards]: Proud of these, and of what the team accomplished: a team Trailblazer Award at the 2018 Innovation Summit, and a [Technology and Products (T&P) All-Stars Award](https://engineering.salesforce.com/celebrating-our-technology-and-products-all-stars-4dba20137cb8/) in 2020. The nomination for that one came from my peers.
+[^awards]: Proud of these, and of what the team accomplished: a team Trailblazer Award at the 2018 Innovation Summit, and a peer-nominated [Technology and Products (T&P) All-Star Award](https://engineering.salesforce.com/celebrating-our-technology-and-products-all-stars-4dba20137cb8/) in 2020.
 [^rails]: [EyeOnMajors](https://eyeonmajors.com) runs on Rails today.
 [^improving]: I build apps for small teams, and I'm currently migrating a Kafka cluster to Confluent Cloud.
 
