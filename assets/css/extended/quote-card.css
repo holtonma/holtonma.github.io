@@ -2,7 +2,8 @@
    with dark text, in the light and the dark theme. Other quotes don't change.
      > What they said.
      >
-     > *Name, where, when* */
+     > *Name\
+     > **Who they are*** (this line is optional) */
 .post-content blockquote:has(> p + p:last-child > em:only-child) {
     margin: 28px 0 32px;
     padding: 28px 32px;
@@ -17,6 +18,11 @@
 .post-content blockquote > p + p:last-child > em:only-child {
     font-style: normal;
     font-weight: 600;
+}
+.post-content blockquote > p + p:last-child > em:only-child > strong {
+    color: #57606a;
+    font-size: 0.9em;
+    font-weight: 400;
 }
 .post-content blockquote:has(> p + p:last-child > em:only-child) > p:last-child {
     margin-bottom: 0;

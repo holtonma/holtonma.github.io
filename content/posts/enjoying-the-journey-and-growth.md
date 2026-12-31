@@ -71,9 +71,10 @@ The nucleus of the Bots team came from Desk.com, and it was one of the best team
 >
 > If you ever have the opportunity to work with Mark, make an extra effort to make it happen. Life is short, spend it with people who make a difference.
 >
-> *Scott Beechuk*
+> *Scott Beechuk\
+> **Partner @ Norwest Venture Partners***
 
-*Partner @ Norwest Venture Partners (on LinkedIn, July 2019)*
+*On LinkedIn, July 2019*
 
 **Nora Foundry LLC** (2025–2026) was my second leap: becoming independent, and choosing what I wanted to learn and do. After a six-month stretch at a startup, I gave myself the time to grow at a pivotal moment, just as the agentic era was taking off. I worked with founders, shared guidance from decades of experience and scar tissue, and dove into agentic AI.
 
@@ -89,9 +90,10 @@ My first project there, with my colleague Sienna, was building an AI tool for a 
 >
 > ...the more I use the AI tool, the more I fall in love with the work you have done to create this beast!
 >
-> *Kourosh*
+> *Kourosh\
+> **Founding attorney of a family law firm, and my first client at Improving***
 
-*Founding attorney of a family law firm, and my first client at Improving (shared with permission). It was one of the most enjoyable collaborative projects I've worked on, too.*
+*Shared with permission. It was one of the most enjoyable collaborative projects I've worked on, too.*
 
 This is core to my love for the work: the opportunity to work with great people and great businesses, small and large, and to help them by partnering with them. Somewhere along the way, the conversations and connections become something I really enjoy.
 
