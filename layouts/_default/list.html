@@ -74,7 +74,8 @@
 {{- /* Site override: the newest post on page 1 gets a large hero card; every other
      post with a cover image shows it as a thumbnail on the left. Posts without a
      cover keep PaperMod's plain card. Styles: assets/css/extended/post-list.css */}}
-{{- $coverImg := .Params.cover.image }}
+{{- /* cover.home: a picture for these cards only, when the share picture has text on it */}}
+{{- $coverImg := .Params.cover.home | default .Params.cover.image }}
 {{- $coverAlt := .Params.cover.alt | default .Title | plainify }}
 {{- $featured := and $coverImg (eq $paginator.PageNumber 1) (eq $index 0) (not $term) }}
 {{- if $featured }}{{ $class = "post-entry hero-entry" }}
